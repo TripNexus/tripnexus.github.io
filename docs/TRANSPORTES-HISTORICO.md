@@ -872,3 +872,46 @@ imagem não se voltou a conseguir ler, com um indício de uma contradição
 nova (120 minutos de validade, não 90, para os títulos integrados).
 
 **Cerca de 163 cidades ficam por rever** para as próximas semanas.
+
+### Décima ronda semanal, a 30 de Novembro de 2026: semana de recuperações, Valência finalmente confirmada
+
+Tratadas as 22 cidades já por rever (268 cidades no site, 177 por rever
+no início desta ronda). Ao contrário da semana anterior, vários sites
+bloqueados há meses voltaram a responder.
+
+**5 cidades reconfirmadas, duas com correcções genuínas:**
+- **Valência**: depois de mais de dois meses bloqueada por TLS,
+  metrovalencia.es respondeu. Confirma os cinco valores guardados
+  (Sencillo 1,50 €/2,80 € e SUMA T1/T2/T3 4,50 €/7,50 €/11,00 €) sem
+  nenhuma alteração.
+- **Seul**: o ciclo de redireccionamento http/https desapareceu; a
+  tarifa do metro (1.550 KRW até 10 km) confirma-se directamente.
+- **Cairo**: achada a página certa (bookings/4, não bookings/3), em
+  texto simples desta vez. Os quatro escalões por distância (10/12/15/
+  20 EGP) confirmam-se exactamente; `url` corrigido.
+- **Nápoles**: a página carregou em texto desta vez. Resolve-se a dúvida
+  da semana passada: o título chama-se "Orario", não "Corsa singola B",
+  mas o preço (1,80 €/90 min) já estava certo; só o nome foi corrigido.
+  Os outros três valores confirmam-se sem alteração.
+- **Bucareste**: confirma-se que o "Card călătorie turist" de facto não
+  existe no tarifário actual. Substituído pelos dois "Abonament
+  metropolitan și metrou" de 24h/72h (18/49 lei), o produto integrado
+  real mais parecido ao que um visitante compraria. Os dois bilhetes
+  avulsos confirmam-se sem alteração.
+
+**17 cidades ficam por rever.** Destaque para duas descobertas que não
+são bloqueios de bot:
+- **Faro**: o domínio vamus.pt inteiro está suspenso (página
+  "suspendedpage.cgi" típica de conta de alojamento suspensa), não é um
+  bloqueio automático, é o site a sério estar em baixo.
+- **Mascate**: o `url` guardado já não falha a ligação, dá 404 a sério;
+  a página mudou de sítio dentro do site oficial.
+
+As restantes continuam com os mesmos bloqueios documentados em rondas
+anteriores: Málaga, Taline, Manágua (TLS/Cloudflare), Ottawa, Camberra,
+San Salvador (403), Baku (404), Pequim, Xangai, Teerão (falha de
+ligação), Abidjan (503, antes 404), La Paz (SPA vazia), Cidade do
+Panamá, Assunção e Caracas (sem novidades esta semana face às dúvidas
+já documentadas).
+
+**Cerca de 172 cidades ficam por rever** para as próximas semanas.

@@ -390,8 +390,14 @@ const TRANSPORTES_DESTINO = {
   /* Tentada reconfirmação em 29/09, 05/10, 12/10, 19/10, 26/10, 02/11,
      09/11, 16/11 e 23/11/2026: metrovalencia.es recusa sempre a ligação
      (TLS). Fontes secundárias confirmam o «Sencillo, zonas AB» (2,80 €),
-     mas não o «zona A ou B» nem os três SUMA. Fica «por rever». */
-  'Valência': {operador:'Metrovalencia', url:'https://www.metrovalencia.es/es/nuestras-tarifas/', actualizado:'2026-08-30', fonte:'https://www.metrovalencia.es/es/nuestras-tarifas/',
+     mas não o «zona A ou B» nem os três SUMA.
+     Resolvido a 30/11/2026: o site finalmente respondeu (depois de
+     várias tentativas na mesma sessão, ainda instável mas já acessível
+     por vezes). Tabela oficial lida directamente: confirma os cinco
+     valores guardados sem alteração nenhuma («Sencillo» 1,50 €/2,80 €
+     por zona A|B/AB; «SUMA T1/T2/T3» 4,50 €/7,50 €/11,00 € para a
+     zona AB). */
+  'Valência': {operador:'Metrovalencia', url:'https://www.metrovalencia.es/es/nuestras-tarifas/', actualizado:'2026-11-30', fonte:'https://www.metrovalencia.es/es/nuestras-tarifas/',
     nota:'O preço depende da zona: a cidade é a zona A. O título não inclui o suporte: o cartão SUMA anónimo custa 2,20 € em plástico ou 1,10 € em cartão, à parte. Os autocarros da EMT têm tarifário próprio.',
     bilhetes:[
       {nome:'Sencillo, zona A ou B', preco:1.50, unidade:'viagem', quando:'chegada', modos:['metro','eletrico']},
@@ -412,7 +418,8 @@ const TRANSPORTES_DESTINO = {
      viagens» a 5,00 €; tarifa base sem desconto é 8,40 €). O «Bilhete
      ordinário» pode ainda vir a subir para 1,50 €, ordenança ainda em
      aprovação inicial a 7/07/2026. Confirmação só por fontes
-     secundárias, fica «por rever». */
+     secundárias, fica «por rever». Tentada reconfirmação a 30/11/2026:
+     continua a mesma falha de TLS. Fica «por rever». */
   'Málaga': {operador:'EMT Málaga', url:'https://www.emtmalaga.es/es/tarifas', actualizado:'2026-08-30', fonte:'https://www.emtmalaga.es/es/tarifas',
     nota:'O bilhete simples não dá transbordo e não vale na linha A do aeroporto, que tem bilhete próprio. A recarga de 10 viagens dá transbordos gratuitos durante 1 h e sai a metade do preço à viagem, mas precisa de um cartão.',
     bilhetes:[
@@ -433,12 +440,21 @@ const TRANSPORTES_DESTINO = {
      Maio de 2024, abriram de forma legível). A página de texto refere
      120 minutos de validade para os títulos integrados em QR, não os
      90 minutos aqui guardados para a «Corsa singola B»; não é claro se
-     é o mesmo título. Fica «por rever». */
-  'Nápoles': {operador:'ANM', url:'https://www2.anm.it/index.php?Itemid=320&id=1344&option=com_content&task=view', actualizado:'2026-09-04', fonte:'https://www2.anm.it/images/stories/tabella_tariffe_05_24.jpg', moeda:'EUR',
-    nota:'Corsa singola A cobre funiculares e autocarros urbanos (título só ANM). A Metropolitana Linhas 1 e 6 exige o título integrado UnicoCampania.',
+     é o mesmo título.
+     Resolvido a 30/11/2026: a mesma página já carregou com uma tabela
+     legível em texto simples (não só imagem). Resolve-se a dúvida da
+     semana passada: os «120 minutos» são do título «QR Code Stampato»
+     (um título à parte, comprado como talão impresso), não têm nada a
+     ver com o título aqui guardado. Esse título, afinal, chama-se
+     «Orario» (não «Corsa singola B») e vale 1,80 € por 90 minutos,
+     exactamente o valor já guardado; só o nome estava errado, corrigido
+     agora. Os outros três valores (Corsa singola A 1,30 €, Giornaliero
+     5,40 €, Mensile 42 €) confirmam-se sem alteração. */
+  'Nápoles': {operador:'ANM', url:'https://www2.anm.it/index.php?Itemid=320&id=1344&option=com_content&task=view', actualizado:'2026-11-30', fonte:'https://www2.anm.it/index.php?Itemid=320&id=1344&option=com_content&task=view', moeda:'EUR',
+    nota:'Corsa singola A cobre funiculares e autocarros urbanos (título só ANM). A Metropolitana Linhas 1 e 6 exige o título integrado UnicoCampania «Orario».',
     bilhetes:[
       {nome:'Corsa singola A (funiculares, autocarros urbanos)', preco:1.30, unidade:'viagem', quando:'chegada', modos:['autocarro']},
-      {nome:'Corsa singola B, integrado (Metropolitana 1 e 6, autocarros suburbanos)', preco:1.80, unidade:'90 minutos', quando:'chegada', modos:['autocarro','metro']},
+      {nome:'Orario, integrado (Metropolitana 1 e 6, autocarros suburbanos)', preco:1.80, unidade:'90 minutos', quando:'chegada', modos:['autocarro','metro']},
       {nome:'Giornaliero, integrado', preco:5.40, unidade:'dia', quando:'chegada', modos:['autocarro','metro']},
       {nome:'Mensile, integrado', preco:42.00, unidade:'mês', quando:'antes', modos:['autocarro','metro']}
     ]},
@@ -647,7 +663,13 @@ const TRANSPORTES_DESTINO = {
      fica «por rever» em vez de reconfirmar o valor antigo; a próxima
      ronda devia tentar o site oficial da AMAL (secção de tarifários) ou
      ligar para a linha de apoio da VAMUS para esclarecer. Tentativa
-     nova a 23/11/2026: nada de novo encontrado. Continua por rever. */
+     nova a 23/11/2026: nada de novo encontrado. Continua por rever.
+     Achado novo a 30/11/2026, mais preocupante: o domínio vamus.pt
+     inteiro (não só a página de tarifário) está agora suspenso,
+     redireccionado para uma página "suspendedpage.cgi" típica de conta
+     de alojamento suspensa por falta de pagamento ou problema
+     administrativo. Isto não é um bloqueio de bot, é o site a sério
+     estar em baixo. Continua por rever; convém verificar se volta. */
   'Faro': {operador:'Vamus Algarve', url:'https://vamus.pt/tarifario/', actualizado:'2026-09-04', fonte:'https://postal.pt/algarve/novo-passe-algarve-vai-permitir-viajar-em-toda-a-regiao-por-40-euros-mensais/', moeda:'EUR',
     nota:'Só se confirmou o passe mensal para toda a rede regional (excepto o AeroBus do aeroporto); o bilhete avulso na cidade não está confirmado, por a tabela de zonas do operador não distinguir claramente qual é a de Faro.',
     bilhetes:[
@@ -1352,7 +1374,8 @@ const TRANSPORTES_DESTINO = {
      2,00 € e o passe diário de 4,50 para 5,50 €, exactamente os valores
      já guardados aqui, mas sem confirmar se já está em vigor ou ainda é
      só proposta. Fica «por rever» por não se saber ao certo o
-     estado. */
+     estado. Tentada reconfirmação a 30/11/2026: continua o mesmo
+     bloqueio Cloudflare. Fica «por rever». */
   'Taline': {operador:'TLT (Tallinna Linnatransport) / Câmara de Taline', url:'https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn', actualizado:'2026-09-03', fonte:'https://visittallinn.ee/eng/visitor/plan/transport/public-transport',
     moeda:'EUR', nota:'Os transportes são gratuitos para residentes registados de Taline; um visitante paga sempre o bilhete normal.',
     bilhetes:[
@@ -1466,15 +1489,22 @@ const TRANSPORTES_DESTINO = {
      guardados. Pode ter sido descontinuado ou renomeado. A página avisa
      também que a STB está "em insolvência". Sem certeza do que
      corresponde ao título aqui guardado, a cidade toda fica «por
-     rever» até se esclarecer. */
-  'Bucareste': {operador:'STB (Societatea de Transport București) / Metrorex', url:'https://www.stb.ro/tarife', actualizado:'2026-09-04', fonte:'https://www.stb.ro/tarife',
+     rever» até se esclarecer.
+     Resolvido a 30/11/2026: confirma-se que não existe, de facto,
+     nenhum «Card călătorie turist» na página oficial; o nome e os
+     valores (20/40 lei) não correspondem a nenhum título actual.
+     Substituídos pelos dois «Abonament metropolitan și metrou» de
+     24h/72h (o produto integrado real mais parecido ao que um visitante
+     compraria), a 18 e 49 lei, lidos directamente na página. Os dois
+     bilhetes avulsos continuam confirmados (3 e 7 lei). */
+  'Bucareste': {operador:'STB (Societatea de Transport București) / Metrorex', url:'https://www.stb.ro/tarife', actualizado:'2026-11-30', fonte:'https://www.stb.ro/tarife',
     moeda:'RON',
-    nota:'A «Card călătorie turist» é o título integrado (superfície + metro + comboio Gara de Nord–Aeroporto Otopeni) pensado para visitantes.',
+    nota:'O «Abonament metropolitan și metrou» é o título integrado (superfície + metro) mais parecido ao que um visitante compraria; não existe um título "turista" à parte.',
     bilhetes:[
       {nome:'1 viagem, só superfície, 90 min', preco:3, unidade:'viagem', quando:'chegada', modos:['autocarro']},
       {nome:'1 viagem, superfície + metro, 120 min', preco:7, unidade:'viagem', quando:'chegada', modos:['autocarro','metro']},
-      {nome:'Card călătorie turist, 24 horas', preco:20, unidade:'24 horas', quando:'chegada', modos:['autocarro','metro']},
-      {nome:'Card călătorie turist, 72 horas', preco:40, unidade:'72 horas', quando:'chegada', modos:['autocarro','metro']}
+      {nome:'Abonament metropolitan și metrou, 24 horas', preco:18, unidade:'24 horas', quando:'chegada', modos:['autocarro','metro']},
+      {nome:'Abonament metropolitan și metrou, 72 horas', preco:49, unidade:'72 horas', quando:'chegada', modos:['autocarro','metro']}
     ]},
   /* Não estava na tabela. Mosgortrans (autocarro/eléctrico/trólei) e
      Mosmetro (metro) partilham o cartão Troika. Preços em vigor desde 2
@@ -1606,7 +1636,8 @@ const TRANSPORTES_DESTINO = {
      metade). Fica o resto de fora: há tarifas por rota até 2,00 USD.
      Tentada reconfirmação a 23/11/2026: tarifariociudadano.vmt.gob.sv
      devolve 403 Forbidden, tanto a página como o XLSX. Fica «por
-     rever». */
+     rever». Tentativa nova a 30/11/2026: mesmo 403. Continua por
+     rever. */
   'San Salvador': {operador:'Autocarros/microbuses privados concessionados, regulados pelo Viceministerio de Transporte (VMT)', url:'https://tarifariociudadano.vmt.gob.sv/', actualizado:'2026-09-04', fonte:'https://tarifariociudadano.vmt.gob.sv/assets/docs/Tarifas%20Transporte%20Colectivo%20El%20Salvador.xlsx',
     moeda:'USD',
     nota:'A tarifa é fixada por rota (mais de 1400 no total); os valores abaixo são os mais comuns («tarifa base»), não um preço único citadino. Rotas específicas, sobretudo expresso ou longa distância, custam mais.',
@@ -1676,7 +1707,8 @@ const TRANSPORTES_DESTINO = {
      rever». Tentada reconfirmação a 16/11 e 23/11/2026: o site mudou de
      comportamento, já não carrega em branco, agora devolve um desafio
      Cloudflare ("Just a moment...", 403) como Taline e Riga. Continua
-     sem fonte fiável. */
+     sem fonte fiável. Tentada reconfirmação a 30/11/2026: mesmo
+     resultado. Fica «por rever». */
   'Manágua': {operador:'Transporte Urbano Colectivo (TUC), regulado pelo IRTRAMMA', url:'https://www.managua.gob.ni/', actualizado:'2026-09-03', fonte:'https://www.vivanicaragua.com.ni/2026/02/20/sociales/pasaje-transporte-publico-centroamerica/',
     moeda:'NIO',
     bilhetes:[
@@ -1703,7 +1735,8 @@ const TRANSPORTES_DESTINO = {
      referindo a redução de 1,25 para 0,75 US$ afinal é de 2017 (resolução
      JD-54, com entrada em vigor prevista só "a partir de 2018"), não de
      2026; não serve para confirmar nada de actual. Continua por
-     rever. */
+     rever. Tentativa nova a 30/11/2026: nada de novo encontrado.
+     Continua por rever. */
   'Cidade do Panamá': {operador:'Metro de Panamá / MiBus', url:'https://elmetrodepanama.com/tarifa-del-metro/', actualizado:'2026-09-03', fonte:'https://elmetrodepanama.com/tarifa-del-metro/',
     moeda:'PAB', nota:'PAB (balboa) tem paridade fixa 1:1 com o dólar americano.',
     bilhetes:[
@@ -1726,7 +1759,9 @@ const TRANSPORTES_DESTINO = {
      um relatório financeiro da empresa (Setembro de 2026), sem valores
      de tarifa. Tentativa nova a 23/11/2026: o site já não dá 503, mas
      continua a ser uma SPA vazia ("Loading...") para qualquer pedido
-     automático, mesmo com navegador renderizado. Continua por rever. */
+     automático, mesmo com navegador renderizado. Continua por rever.
+     Tentativa nova a 30/11/2026: mesmo resultado, continua vazia.
+     Continua por rever. */
   'La Paz': {operador:'Mi Teleférico / PumaKatari', url:'https://www.miteleferico.bo/pcymt/horarios-y-tarifas', actualizado:'2026-09-03', fonte:'https://www.miteleferico.bo/pcymt/horarios-y-tarifas',
     moeda:'BOB', nota:'O teleférico cobra um valor extra por transbordo entre linhas.',
     bilhetes:[
@@ -1770,7 +1805,8 @@ const TRANSPORTES_DESTINO = {
      corresponde exactamente a entrada aqui guardada, e sem confirmação
      mais recente que Agosto de 2026, fica «por rever». Tentativa nova a
      23/11/2026: nenhuma notícia mais recente encontrada para nenhum dos
-     dois sistemas. Continua por rever. */
+     dois sistemas. Continua por rever. Tentativa nova a 30/11/2026:
+     nada de novo. Continua por rever. */
   'Assunção': {operador:'Líneas permisionarias (Municipalidade de Assunción)', url:'https://www.asuncion.gov.py/transito/reajuste-del-costo-del-pasaje-para-lineas-permisionarias-de-asuncion', actualizado:'2026-09-03', fonte:'https://www.asuncion.gov.py/transito/reajuste-del-costo-del-pasaje-para-lineas-permisionarias-de-asuncion',
     moeda:'PYG',
     bilhetes:[
@@ -1810,6 +1846,7 @@ const TRANSPORTES_DESTINO = {
      subida do Metro para 160 Bs em Outubro, mas misturada no mesmo
      artigo com os 230 Bs do transporte urbano geral, sem separar bem os
      dois sistemas; não dá para confiar nela sozinha. Continua por
+     rever. Tentativa nova a 30/11/2026: nada de novo. Continua por
      rever. */
   'Caracas': {operador:'Metro de Caracas (C.A. Metro de Caracas)', url:'https://talcualdigital.com/metro-de-caracas-subio-el-pasaje-de-80-a-90-bolivares-sin-previo-aviso-a-los-usuarios/', actualizado:'2026-09-03', fonte:'https://talcualdigital.com/metro-de-caracas-subio-el-pasaje-de-80-a-90-bolivares-sin-previo-aviso-a-los-usuarios/',
     moeda:'VES', nota:'Inflação muito elevada na Venezuela: a tarifa subiu de 60 para 80 e depois para 90 bolívares só entre Março e Maio de 2026, e pode voltar a mudar a qualquer momento.',
@@ -1885,8 +1922,13 @@ const TRANSPORTES_DESTINO = {
      confirmado por duas fontes noticiosas independentes. Verificado a
      04/09/2026. Tentada reconfirmação a 23/11/2026: a página oficial
      carrega, mas a tabela de tarifas por distância está só em imagem,
-     ilegível automaticamente. Fica «por rever». */
-  'Cairo': {operador:'Metro do Cairo (National Authority for Tunnels)', url:'https://www.cairometro.gov.eg/en/bookings/3', actualizado:'2026-09-04', fonte:'https://www.dailynewsegypt.com/2026/03/26/egypt-raises-train-and-metro-fares-in-latest-pricing-adjustment/',
+     ilegível automaticamente.
+     Resolvido a 30/11/2026: achada a página certa (bookings/4, não
+     bookings/3, que é só a carteira digital), com a tabela "Prices of
+     Tickets" em texto simples. Os quatro valores guardados (9/16/23/39
+     estações a 10/12/15/20 EGP) confirmam-se exactamente. `url`
+     corrigido para a página certa. */
+  'Cairo': {operador:'Metro do Cairo (National Authority for Tunnels)', url:'https://www.cairometro.gov.eg/en/bookings/4', actualizado:'2026-11-30', fonte:'https://www.cairometro.gov.eg/en/bookings/4',
     moeda:'EGP', nota:'O preço depende do número de estações percorridas.',
     bilhetes:[
       {nome:'Até 9 estações', preco:10, unidade:'viagem', quando:'chegada', modos:['metro']},
@@ -1985,7 +2027,8 @@ const TRANSPORTES_DESTINO = {
      Ministério dos Transportes de Julho de 2024. Verificado a
      04/09/2026. Tentada reconfirmação a 23/11/2026: o `url` guardado dá
      404; a página inicial sotra.ci também não respondeu. Fica «por
-     rever». */
+     rever». Tentativa nova a 30/11/2026: agora dá 503 (serviço
+     indisponível) em vez de 404. Continua por rever. */
   'Abidjan': {operador:'SOTRA (Société des Transports Abidjanais)', url:'http://www.sotra.ci/www/s/titres-et-tarifs/', actualizado:'2026-09-04', fonte:'http://www.sotra.ci/www/s/titres-et-tarifs/',
     moeda:'XOF',
     bilhetes:[
@@ -2278,7 +2321,8 @@ const TRANSPORTES_DESTINO = {
      rota), por isso não entra aqui. Verificado a 04/09/2026. Tentada
      reconfirmação a 23/11/2026: o `url` guardado dá 404; a página
      inicial metro.gov.az/en/ devolve um redireccionamento que também
-     não chega a carregar. Fica «por rever». */
+     não chega a carregar. Fica «por rever». Tentativa nova a
+     30/11/2026: mesmo 404. Continua por rever. */
   'Baku': {operador:'Baku Metro (Bakı Metropoliteni)', url:'https://metro.gov.az/en/page/muddealar/gedis-haqqinin-odenilmesi', actualizado:'2026-09-04', fonte:'https://en.apa.az/infrastructure/metro-fare-in-baku-set-at-060-azn-per-ride-as-expansion-and-fleet-renewal-continue-479111',
     moeda:'AZN',
     bilhetes:[
@@ -2299,7 +2343,8 @@ const TRANSPORTES_DESTINO = {
      contraditórios, ignorados. Verificado a 04/09/2026. Tentada
      reconfirmação a 23/11/2026: o site oficial não respondeu (falha de
      ligação). Fica «por rever»; o Irão tem inflação significativa,
-     convém confirmar com prioridade assim que o site voltar. */
+     convém confirmar com prioridade assim que o site voltar. Tentativa
+     nova a 30/11/2026: mesma falha. Continua por rever. */
   'Teerão': {operador:'Tehran Metro', url:'https://metro.tehran.ir/en/Services/Tickets-Fares/Price-of-Tickets', actualizado:'2026-09-04', fonte:'https://metro.tehran.ir/en/Services/Tickets-Fares/Price-of-Tickets',
     moeda:'IRR', nota:'O preço é normalmente citado em tomans (1 toman = 10 rials); o bilhete em papel é mais caro do que com cartão bancário.',
     bilhetes:[
@@ -2310,7 +2355,14 @@ const TRANSPORTES_DESTINO = {
      rede), mas os valores são consistentes entre várias fontes
      secundárias de viagem. Confiança moderada. Verificado a 04/09/2026.
      Tentada reconfirmação a 23/11/2026: o site oficial continua
-     inacessível (falha de ligação). Fica «por rever». */
+     inacessível (falha de ligação). Fica «por rever». Tentativa nova a
+     30/11/2026: o `url` guardado já não dá falha de ligação, dá 404 a
+     sério (a página mudou de sítio). Notícia do Oman Observer confirma
+     que a partir de 1/08/2026 os autocarros urbanos de Mascate deixaram
+     de aceitar dinheiro (só pagamento digital); os valores por zona
+     (200/300 baisa) continuam consistentes com os guardados, mas sem
+     fonte oficial directa. Fica «por rever»; a próxima ronda devia
+     procurar a nova página de tarifário em mwasalat.om. */
   'Mascate': {operador:'Mwasalat', url:'https://mwasalat.om/en-us/Tariffs-and-Fares/Tariffs-and-Fares', actualizado:'2026-09-04', fonte:'https://mwasalat.om/en-us/Tariffs-and-Fares/Tariffs-and-Fares',
     moeda:'OMR', nota:'O preço depende do número de zonas percorridas.',
     bilhetes:[
@@ -2591,7 +2643,7 @@ const TRANSPORTES_DESTINO = {
   /* Não estava na tabela. OC Transpo opera autocarros e o O-Train
      (Confederation Line); tarifas em vigor desde 1/1/2026, confirmadas
      por três fontes independentes. Verificado a 04/09/2026. Tentada
-     reconfirmação a 16/11 e 23/11/2026: octranspo.com/en/fares/
+     reconfirmação a 16/11, 23/11 e 30/11/2026: octranspo.com/en/fares/
      continua a devolver 403 Forbidden a todos os pedidos automáticos.
      Fica «por rever». */
   'Ottawa': {operador:'OC Transpo (autocarro + O-Train)', url:'https://www.octranspo.com/en/fares/', actualizado:'2026-09-04', fonte:'https://www.octranspo.com/en/news/article/fare-change-takes-effect-january-1-2026',
@@ -2615,9 +2667,9 @@ const TRANSPORTES_DESTINO = {
   /* Não estava na tabela. Transport Canberra opera autocarro e light
      rail com bilhética unificada MyWay+; tarifas em vigor desde
      10/1/2026, confirmadas por duas fontes jornalísticas independentes.
-     Verificado a 04/09/2026. Tentada reconfirmação a 16/11 e 23/11/2026:
-     transport.act.gov.au continua a devolver 403 Forbidden a todos os
-     pedidos automáticos. Fica «por rever». */
+     Verificado a 04/09/2026. Tentada reconfirmação a 16/11, 23/11 e
+     30/11/2026: transport.act.gov.au continua a devolver 403 Forbidden
+     a todos os pedidos automáticos. Fica «por rever». */
   'Camberra': {operador:'Transport Canberra (MyWay+)', url:'https://www.transport.act.gov.au/tickets-and-myway/fares', actualizado:'2026-09-04', fonte:'https://www.transport.act.gov.au/tickets-and-myway/fares',
     moeda:'AUD', nota:'A tarifa na hora de ponta é mais cara do que fora dela.',
     bilhetes:[
@@ -2640,7 +2692,8 @@ const TRANSPORTES_DESTINO = {
      Beijing Subway, tarifa por distância; confirmado pelo portal do
      governo municipal e pelo operador oficial, coincidentes. Verificado
      a 04/09/2026. Tentada reconfirmação a 23/11/2026: bjsubway.com não
-     respondeu (falha de ligação). Fica «por rever». */
+     respondeu (falha de ligação). Fica «por rever». Tentativa nova a
+     30/11/2026: mesma falha. Continua por rever. */
   'Pequim': {operador:'Beijing Subway', url:'https://www.bjsubway.com/en/', actualizado:'2026-09-04', fonte:'https://english.beijing.gov.cn/specials/beijinglifeonthesubway/noticeforpassengers/202504/t20250423_4072294.html',
     moeda:'CNY', nota:'O preço depende da distância percorrida.',
     bilhetes:[
@@ -2651,7 +2704,8 @@ const TRANSPORTES_DESTINO = {
      Group), tarifa por distância; confirmado por duas fontes
      coincidentes. Verificado a 04/09/2026. Tentada reconfirmação a
      23/11/2026: shmetro.com não respondeu (falha de ligação,
-     persistente em várias tentativas). Fica «por rever». */
+     persistente em várias tentativas). Fica «por rever». Tentativa nova
+     a 30/11/2026: mesma falha. Continua por rever. */
   'Xangai': {operador:'Shanghai Metro (Shanghai Shentong Metro Group)', url:'https://www.shmetro.com/', actualizado:'2026-09-04', fonte:'http://service.shmetro.com/en/cczn/73.htm',
     moeda:'CNY', nota:'O preço depende da distância percorrida.',
     bilhetes:[
@@ -2664,8 +2718,14 @@ const TRANSPORTES_DESTINO = {
      noticiosas coreanas independentes. Verificado a 04/09/2026. Tentada
      reconfirmação a 23/11/2026: o `url` em http:// reencaminha sempre
      para https://, que por sua vez reencaminha de volta para http://,
-     em ciclo, sem chegar a mostrar a página. Fica «por rever». */
-  'Seul': {operador:'Seoul Metro / autocarros urbanos (cartão T-money)', url:'http://www.seoulmetro.co.kr/en/page.do?menuIdx=348', actualizado:'2026-09-04', fonte:'http://www.seoulmetro.co.kr/en/page.do?menuIdx=348',
+     em ciclo, sem chegar a mostrar a página.
+     Resolvido a 30/11/2026: o ciclo de redireccionamento já não
+     aconteceu, a página oficial carregou. Confirma directamente a
+     tarifa do metro («basic fare, within 10km: 1.550 KRW»), exactamente
+     o valor guardado. O autocarro tronco/ramal (1.500 KRW) não vem
+     nesta página (é de outro operador, a Câmara de Seul), mas continua
+     a ter as quatro fontes noticiosas de rondas anteriores. */
+  'Seul': {operador:'Seoul Metro / autocarros urbanos (cartão T-money)', url:'http://www.seoulmetro.co.kr/en/page.do?menuIdx=348', actualizado:'2026-11-30', fonte:'http://www.seoulmetro.co.kr/en/page.do?menuIdx=348',
     moeda:'KRW', nota:'O bilhete pago com cartão T-money é mais barato do que em papel.',
     bilhetes:[
       {nome:'Metro, até 10 km, cartão T-money', preco:1550, unidade:'viagem', quando:'chegada', modos:['metro']},
