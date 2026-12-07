@@ -6,7 +6,7 @@
    rede e nunca são servidos de cache obsoleta.
    ═══════════════════════════════════════════════════════════════ */
 
-const VERSAO = 'tripnexus-v132';
+const VERSAO = 'tripnexus-v133';
 const CASCA = [
   './',
   './index.html',

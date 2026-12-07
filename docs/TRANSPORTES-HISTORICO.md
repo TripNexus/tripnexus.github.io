@@ -915,3 +915,38 @@ Panamá, Assunção e Caracas (sem novidades esta semana face às dúvidas
 já documentadas).
 
 **Cerca de 172 cidades ficam por rever** para as próximas semanas.
+
+### Décima primeira ronda semanal, a 07 de Dezembro de 2026: Caracas reconfirmada por observação directa, grande lote de capitais europeias e americanas
+
+Tratadas as 17 cidades já por rever, mais um lote de 12 cidades do
+grande bloco a 69 dias (268 cidades no site, 182 por rever no início
+desta ronda).
+
+**14 cidades reconfirmadas, uma com achado importante:**
+- Lisboa, Porto, Barcelona, Berlim, Budapeste, Copenhaga, Boston,
+  Toronto, São Paulo, Rio de Janeiro e Sydney: todos os valores
+  guardados confirmam-se exactamente, sem alteração nenhuma, lidos
+  directamente nos sites oficiais.
+- **Ottawa**: a página octranspo.com voltou a responder depois de
+  semanas de 403; confirma os 4,10/4,15 CAD guardados.
+- **Baku**: achada fonte oficial alternativa (Ministério do
+  Desenvolvimento Digital e dos Transportes do Azerbaijão), já que o
+  `url` antigo continua morto; confirma os 0,60 AZN guardados.
+- **Caracas**: achado um artigo do El Diario (9/10/2026) com observação
+  directa da equipa jornalística nas próprias estações do Metro,
+  separado do transporte urbano geral desta vez. Confirma a subida já
+  suspeitada em rondas anteriores (90→160 Bs geral, 45→80 Bs estudante),
+  persistente em duas fontes jornalísticas independentes ao longo de
+  dois meses. Sem Gazeta Oficial, mas já não é um boato de redes
+  sociais: actualizado com a devida ressalva na nota.
+
+**18 cidades ficam por rever.** Destaque para **Faro**, cujo domínio
+voltou a responder (já não dá "suspendedpage.cgi"), mas a dúvida sobre
+o Passe Algarve continua sem resolução. **Amesterdão** entra pela
+primeira vez por rever: gvb.nl bloqueia com um desafio anti-bot
+explícito, confirmado mesmo com browser completo. As restantes
+continuam com os mesmos bloqueios já documentados: Málaga, Taline,
+Manágua, Camberra, Mascate, San Salvador, Pequim, Xangai, Abidjan,
+Teerão, La Paz, Cidade do Panamá e Assunção.
+
+**Cerca de 168 cidades ficam por rever** para as próximas semanas.
