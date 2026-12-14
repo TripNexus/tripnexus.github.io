@@ -219,7 +219,8 @@ const TRANSPORTES_DESTINO = {
      Tentada reconfirmação a 07/12/2026: gvb.nl bloqueia com um desafio
      anti-bot explícito ("One moment, we're checking you're not a
      bot."), confirmado mesmo com browser completo (Playwright), 403.
-     Fica «por rever». */
+     Fica «por rever». Tentativa nova a 14/12/2026: mesmo bloqueio.
+     Continua por rever. */
   'Amesterdão': {operador:'GVB', url:'https://www.gvb.nl/en/travel-products/hour-and-day-tickets/gvb-day-ticket', comprar:'https://www.gvb.nl/en/travel-products', actualizado:'2026-09-29', fonte:'https://www.gvb.nl/en/travel-products/hour-and-day-tickets/gvb-day-ticket',
     nota:'Também se pode pagar por aproximação com o cartão bancário (OVpay), que costuma sair mais barato do que os passes se andar pouco. O comboio entre Schiphol e a Centraal é da NS e não está incluído em nenhum destes títulos.',
     bilhetes:[
@@ -324,6 +325,9 @@ const TRANSPORTES_DESTINO = {
       {nome:'Viagem com İstanbulkart ou Anonim Kart', preco:46.20, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','barco','funicular']}
     ]},
 
+  /* Tentada reconfirmação a 14/12/2026: oasa.gr carrega mas só devolve
+     um interstício anti-bot ("Please wait while your request is being
+     verified"), sem mostrar o tarifário. Fica «por rever». */
   'Atenas': {operador:'OASA', url:'https://www.oasa.gr/en/tickets/prices-of-products/', comprar:'https://www.oasa.gr/en/tickets/points-of-sale-reloading/points-of-supply-for-tickets-and-cards/', actualizado:'2026-09-29', fonte:'https://www.oasa.gr/en/tickets/prices-of-products/',
     nota:'Os bilhetes normais não servem para o aeroporto: essa viagem tem tarifa própria.',
     bilhetes:[
@@ -332,14 +336,22 @@ const TRANSPORTES_DESTINO = {
       {nome:'Aeroporto ↔ centro (metro, linha 3)', preco:9.00, unidade:'viagem', quando:'chegada', modos:['metro','aeroporto']},
       {nome:'Turístico 3 dias (inclui ida e volta ao aeroporto)', preco:20.00, unidade:'3 dias', quando:'chegada', modos:['metro','autocarro','eletrico','aeroporto']}
     ]},
-  'Bruxelas': {operador:'STIB-MIVB', url:'https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets', actualizado:'2026-09-29', fonte:'https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets',
+  /* Reconfirmado a 14/12/2026: os dois valores do Brupass confirmam-se
+     directamente na página; o pagamento por aproximação com cartão
+     bancário (EMV) confirma-se oficialmente como opção válida no PDF
+     de condições da STIB-MIVB (sem o valor exacto nele), e o valor de
+     2,40 € confirma-se por imprensa local (Brussels Times, subida de
+     2,30 para 2,40 € desde 1/02/2026). */
+  'Bruxelas': {operador:'STIB-MIVB', url:'https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets', actualizado:'2026-12-14', fonte:'https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets',
     nota:'O bilhete avulso mudou de nome para «Brupass» na reestruturação tarifária de 2026. Pagar por aproximação com o cartão bancário continua mais barato do que o Brupass avulso.',
     bilhetes:[
       {nome:'Brupass, 1 viagem', preco:2.70, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']},
       {nome:'Viagem por aproximação (cartão bancário)', preco:2.40, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']},
       {nome:'Brupass, 1 dia', preco:9.50, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico']}
     ]},
-  'Veneza': {operador:'ACTV / AVM', url:'https://avm.avmspa.it/en/content/venice-urban-services-0', comprar:'https://www.veneziaunica.it/', actualizado:'2026-09-29', fonte:'https://avm.avmspa.it/en/content/venice-urban-services-0',
+  /* Reconfirmado a 14/12/2026: os cinco valores guardados confirmam-se
+     sem alteração. */
+  'Veneza': {operador:'ACTV / AVM', url:'https://avm.avmspa.it/en/content/venice-urban-services-0', comprar:'https://www.veneziaunica.it/', actualizado:'2026-12-14', fonte:'https://avm.avmspa.it/en/content/venice-urban-services-0',
     nota:'Em Veneza o «autocarro» é o vaporetto. A viagem avulsa é cara ao ponto de o passe de 24 h compensar a partir de três viagens.',
     bilhetes:[
       {nome:'Vaporetto, 75 minutos', preco:9.50, unidade:'viagem', quando:'chegada', modos:['barco']},
@@ -348,6 +360,8 @@ const TRANSPORTES_DESTINO = {
       {nome:'Passe de 72 h', preco:45.00, unidade:'72 h', quando:'chegada', modos:['barco','autocarro']},
       {nome:'Passe de 7 dias', preco:65.00, unidade:'7 dias', quando:'chegada', modos:['barco','autocarro']}
     ]},
+  /* Tentada reconfirmação a 14/12/2026: at-bus.it devolve 403
+     Forbidden. Fica «por rever». */
   'Florença': {operador:'Autolinee Toscane', url:'https://www.at-bus.it/en/ticket', actualizado:'2026-09-29', fonte:'https://www.at-bus.it/en/ticket',
     nota:'Tarifário «Nuove tariffe AT 2026», em vigor desde 1 de Agosto de 2026. Comprado a bordo, o mesmo bilhete custa 3,00 €. Compre antes de entrar.',
     bilhetes:[
@@ -366,13 +380,22 @@ const TRANSPORTES_DESTINO = {
       {nome:'Bilhete simples, 2 zonas', preco:24, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','comboio']},
       {nome:'City Pass Small 24 h (zonas 1 a 4, inclui aeroporto)', preco:100, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','comboio','barco','aeroporto']}
     ]},
+  /* Tentada reconfirmação a 14/12/2026: wtp.waw.pl devolve 202 com
+     corpo vazio, sem conteúdo de tarifário. Fica «por rever». */
   'Varsóvia': {operador:'ZTM Warszawa', url:'https://www.wtp.waw.pl/en/ticket-tariff/', actualizado:'2026-09-29', fonte:'https://www.wtp.waw.pl/en/ticket-tariff/', moeda:'PLN',
     nota:'Os dois bilhetes abaixo são da zona 1+2 (a que cobre a cidade toda); há uma versão de 24 h só da zona 1, mais barata (15 zł).',
     bilhetes:[
       {nome:'Bilhete de 20 minutos (zona 1+2)', preco:3.40, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
       {nome:'Bilhete de 24 h (zona 1+2)', preco:26.00, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']}
     ]},
-  'Edimburgo': {operador:'Lothian Buses / Edinburgh Trams', url:'https://www.lothianbuses.com/tickets/', actualizado:'2026-09-29', fonte:'https://www.lothianbuses.com/tickets/', moeda:'GBP',
+  /* Reconfirmado a 14/12/2026: os dois valores de autocarro confirmam-se
+     na página da Lothian Buses; os dois valores do eléctrico (viagem na
+     cidade 2,40 £ e aeroporto-centro 7,90 £) confirmam-se directamente
+     na página oficial da Edinburgh Trams (edinburghtrams.com/tickets/
+     ticket-options: "Adult Single (city zone) £2.40" e "Adult Airport
+     Single (airport & city zone) £7.90"), já que a Lothian Buses não
+     lista tarifas avulsas do eléctrico. */
+  'Edimburgo': {operador:'Lothian Buses / Edinburgh Trams', url:'https://www.lothianbuses.com/tickets/', actualizado:'2026-12-14', fonte:'https://edinburghtrams.com/tickets/ticket-options', moeda:'GBP',
     nota:'Subida de tarifas a 22 de Fevereiro de 2026: o autocarro passou a par do eléctrico, ambos a 2,40 £ na viagem simples.',
     bilhetes:[
       {nome:'Autocarro, viagem simples', preco:2.40, unidade:'viagem', quando:'chegada', modos:['autocarro']},
@@ -380,7 +403,9 @@ const TRANSPORTES_DESTINO = {
       {nome:'Eléctrico, viagem na cidade', preco:2.40, unidade:'viagem', quando:'chegada', modos:['eletrico']},
       {nome:'Eléctrico, aeroporto ↔ centro', preco:7.90, unidade:'viagem', quando:'chegada', modos:['eletrico','aeroporto']}
     ]},
-  'Dublin': {operador:'Transport for Ireland (TFI)', url:'https://www.transportforireland.ie/fares/', comprar:'https://about.leapcard.ie/dublin', actualizado:'2026-09-29', fonte:'https://about.leapcard.ie/tfi-90-minute-fare',
+  /* Reconfirmado a 14/12/2026: os três valores guardados confirmam-se
+     sem alteração. */
+  'Dublin': {operador:'Transport for Ireland (TFI)', url:'https://www.transportforireland.ie/fares/', comprar:'https://about.leapcard.ie/dublin', actualizado:'2026-12-14', fonte:'https://about.leapcard.ie/tfi-90-minute-fare',
     cartao:{nome:'TFI Leap Card', preco:0, nota:'sem ela paga-se mais caro em dinheiro; é o cartão que dá estes preços'},
     nota:'Não há passe diário: há um tecto. Depois de gasto o tecto, as viagens do dia não custam mais nada.',
     bilhetes:[
@@ -441,7 +466,8 @@ const TRANSPORTES_DESTINO = {
      aprovação inicial a 7/07/2026. Confirmação só por fontes
      secundárias, fica «por rever». Tentada reconfirmação a 30/11/2026:
      continua a mesma falha de TLS. Fica «por rever». Tentada
-     reconfirmação a 07/12/2026: mesma falha. Fica «por rever». */
+     reconfirmação a 07/12/2026: mesma falha. Fica «por rever». Tentada
+     reconfirmação a 14/12/2026: mesma falha. Fica «por rever». */
   'Málaga': {operador:'EMT Málaga', url:'https://www.emtmalaga.es/es/tarifas', actualizado:'2026-08-30', fonte:'https://www.emtmalaga.es/es/tarifas',
     nota:'O bilhete simples não dá transbordo e não vale na linha A do aeroporto, que tem bilhete próprio. A recarga de 10 viagens dá transbordos gratuitos durante 1 h e sai a metade do preço à viagem, mas precisa de um cartão.',
     bilhetes:[
@@ -556,17 +582,25 @@ const TRANSPORTES_DESTINO = {
       {nome:'FrankfurtCard, 1 dia (com aeroporto e descontos turísticos)', preco:13.00, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']}
     ]},
   /* Lida a tabela oficial do ZVV a 24/08/2026, 2.ª classe, adulto. A
-     cidade de Zurique é a zona 110, que conta como 2 zonas. */
-  'Zurique': {operador:'ZVV', url:'https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html', comprar:'https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html', actualizado:'2026-09-29', fonte:'https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html', moeda:'CHF',
+     cidade de Zurique é a zona 110, que conta como 2 zonas.
+     Reconfirmado a 14/12/2026: três dos cinco valores guardados tinham
+     ficado desactualizados (subida entretanto): 1 a 2 zonas de 4,70
+     para 4,80 CHF; passe 24h 1 a 2 zonas de 9,40 para 9,60 CHF; passe
+     24h todas as zonas de 36,00 para 36,80 CHF. Os outros dois (rede
+     local 2,80 e passe 24h rede local 5,60) confirmam-se sem
+     alteração. */
+  'Zurique': {operador:'ZVV', url:'https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html', comprar:'https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html', actualizado:'2026-12-14', fonte:'https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html', moeda:'CHF',
     nota:'A cidade conta como 2 zonas, por isso é a linha «1 a 2 zonas» que interessa a quem só anda em Zurique. O bilhete de rede local serve trajectos curtos.',
     bilhetes:[
       {nome:'Bilhete simples, rede local (30 min)', preco:2.80, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
-      {nome:'Bilhete simples, 1 a 2 zonas (1 h)', preco:4.70, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
+      {nome:'Bilhete simples, 1 a 2 zonas (1 h)', preco:4.80, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
       {nome:'Passe 24 h, rede local', preco:5.60, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
-      {nome:'Passe 24 h, 1 a 2 zonas', preco:9.40, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
-      {nome:'Passe 24 h, todas as zonas (inclui aeroporto)', preco:36.00, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio','aeroporto']}
+      {nome:'Passe 24 h, 1 a 2 zonas', preco:9.60, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
+      {nome:'Passe 24 h, todas as zonas (inclui aeroporto)', preco:36.80, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','eletrico','comboio','aeroporto']}
     ]},
 
+  /* Tentada reconfirmação a 14/12/2026: tpg.ch devolve 403 Forbidden.
+     Fica «por rever». */
   'Genebra': {operador:'TPG', url:'https://www.tpg.ch/fr/tarifs-titres-de-transport', actualizado:'2026-09-29', fonte:'https://www.tpg.ch/fr/tarifs-titres-de-transport', moeda:'CHF',
     nota:'O «saut de puce» só serve três paragens seguidas. Para andar pela cidade é o bilhete da zona 10.',
     bilhetes:[
@@ -575,7 +609,9 @@ const TRANSPORTES_DESTINO = {
       {nome:'Cartão diário', preco:10.00, unidade:'dia', quando:'chegada', modos:['autocarro','eletrico','comboio','barco']},
       {nome:'Cartão diário a partir das 9 h', preco:8.00, unidade:'dia', quando:'chegada', modos:['autocarro','eletrico','comboio','barco']}
     ]},
-  'Hamburgo': {operador:'HVV', url:'https://www.hvv.de/de/tickets/einzel-tagestickets', actualizado:'2026-09-29', fonte:'https://www.hvv.de/de/tickets/einzel-tagestickets',
+  /* Reconfirmado a 14/12/2026: os três valores guardados confirmam-se
+     sem alteração. */
+  'Hamburgo': {operador:'HVV', url:'https://www.hvv.de/de/tickets/einzel-tagestickets', actualizado:'2026-12-14', fonte:'https://www.hvv.de/de/tickets/einzel-tagestickets',
     nota:'Os valores são da zona «Hamburgo AB», que cobre a cidade. Comprado na aplicação ou na loja em linha, o bilhete leva 7 % de desconto.',
     bilhetes:[
       {nome:'Bilhete simples (Hamburgo AB)', preco:4.10, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','comboio','barco']},
@@ -593,7 +629,9 @@ const TRANSPORTES_DESTINO = {
       {nome:'Viagem com cartão PRESTO ou banco', preco:3.30, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']},
       {nome:'Viagem em dinheiro', preco:3.35, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']}
     ]},
-  'Montreal': {operador:'STM', url:'https://www.stm.info/fr/tarifs/titres-de-transport/1-passage-tous-modes', actualizado:'2026-09-29', fonte:'https://www.stm.info/fr/tarifs/titres-de-transport/1-passage-tous-modes', moeda:'CAD',
+  /* Reconfirmado a 14/12/2026: o valor guardado confirma-se sem
+     alteração. */
+  'Montreal': {operador:'STM', url:'https://www.stm.info/fr/tarifs/titres-de-transport/1-passage-tous-modes', actualizado:'2026-12-14', fonte:'https://www.stm.info/fr/tarifs/titres-de-transport/1-passage-tous-modes', moeda:'CAD',
     nota:'Este título é da zona A. Para Laval ou Longueuil é preciso o título «Tous modes AB», que custa mais.',
     bilhetes:[
       {nome:'1 passagem, todos os modos (zona A)', preco:3.75, unidade:'viagem', quando:'chegada', modos:['metro','autocarro']}
@@ -606,14 +644,19 @@ const TRANSPORTES_DESTINO = {
       {nome:'Autocarro local, uma viagem', preco:1.70, unidade:'viagem', quando:'chegada', modos:['autocarro']},
       {nome:'LinkPass mensal', preco:90.00, unidade:'mês', quando:'chegada', modos:['metro','autocarro']}
     ]},
-  'São Francisco': {operador:'SFMTA (Muni)', url:'https://www.sfmta.com/getting-around/muni/fares', actualizado:'2026-09-29', fonte:'https://www.sfmta.com/getting-around/muni/fares', moeda:'USD',
+  /* Reconfirmado a 14/12/2026: os três valores guardados confirmam-se
+     sem alteração. A página avisa de uma subida a partir de 4/01/2027,
+     a rever numa ronda futura quando entrar em vigor. */
+  'São Francisco': {operador:'SFMTA (Muni)', url:'https://www.sfmta.com/getting-around/muni/fares', actualizado:'2026-12-14', fonte:'https://www.sfmta.com/getting-around/muni/fares', moeda:'USD',
     nota:'Pagar em dinheiro a bordo custa mais do que com o Clipper ou a aplicação MuniMobile.',
     bilhetes:[
       {nome:'Viagem com Clipper ou telemóvel (120 min)', preco:2.85, unidade:'viagem', quando:'chegada', modos:['autocarro','eletrico','funicular']},
       {nome:'Viagem em dinheiro', preco:3.00, unidade:'viagem', quando:'chegada', modos:['autocarro','eletrico','funicular']},
       {nome:'Passe diário', preco:5.70, unidade:'dia', quando:'chegada', modos:['autocarro','eletrico','funicular']}
     ]},
-  'Los Angeles': {operador:'LA Metro', url:'https://www.metro.net/riding/fares/', actualizado:'2026-09-29', fonte:'https://www.metro.net/riding/fares/', moeda:'USD',
+  /* Reconfirmado a 14/12/2026: os três valores guardados confirmam-se
+     sem alteração. */
+  'Los Angeles': {operador:'LA Metro', url:'https://www.metro.net/riding/fares/', actualizado:'2026-12-14', fonte:'https://www.metro.net/riding/fares/', moeda:'USD',
     nota:'Não há passe: há tectos. Pagas três viagens num dia, o resto do dia é grátis; os transbordos nas duas horas seguintes não contam.',
     bilhetes:[
       {nome:'Viagem simples', preco:1.75, unidade:'viagem', quando:'chegada', modos:['metro','autocarro']},
@@ -712,7 +755,9 @@ const TRANSPORTES_DESTINO = {
      Algarve» (é um produto à parte da tabela por km). Pesquisa nova não
      encontrou confirmação de que os 40 € ainda estão correctos depois
      do descongelamento de Janeiro de 2026 referido na ronda anterior.
-     Fica «por rever». */
+     Fica «por rever». Tentativa nova a 14/12/2026: nada de novo
+     encontrado (terceira semana seguida sem resolução). Continua por
+     rever. */
   'Faro': {operador:'Vamus Algarve', url:'https://vamus.pt/tarifario/', actualizado:'2026-09-04', fonte:'https://postal.pt/algarve/novo-passe-algarve-vai-permitir-viajar-em-toda-a-regiao-por-40-euros-mensais/', moeda:'EUR',
     nota:'Só se confirmou o passe mensal para toda a rede regional (excepto o AeroBus do aeroporto); o bilhete avulso na cidade não está confirmado, por a tabela de zonas do operador não distinguir claramente qual é a de Faro.',
     bilhetes:[
@@ -722,8 +767,10 @@ const TRANSPORTES_DESTINO = {
      autocarros de São Miguel a 1 de Setembro de 2025, mas a página de
      tarifários dela é montada em JavaScript, sem preços no HTML estático.
      A rede que se confirmou foi outra: a Mini BUS, da Câmara Municipal,
-     que serve só a cidade (linhas C e D), com página oficial estática. */
-  'Ponta Delgada': {operador:'Mini BUS (Câmara Municipal de Ponta Delgada)', url:'https://www.cm-pontadelgada.pt/p/pdlminibus', actualizado:'2026-09-29', fonte:'https://www.cm-pontadelgada.pt/p/pdlminibus',
+     que serve só a cidade (linhas C e D), com página oficial estática.
+     Reconfirmado a 14/12/2026: os quatro valores guardados confirmam-se
+     sem alteração. */
+  'Ponta Delgada': {operador:'Mini BUS (Câmara Municipal de Ponta Delgada)', url:'https://www.cm-pontadelgada.pt/p/pdlminibus', actualizado:'2026-12-14', fonte:'https://www.cm-pontadelgada.pt/p/pdlminibus',
     nota:'Serve só a cidade de Ponta Delgada (linhas C e D). Para o resto da ilha de São Miguel, a rede é a AzoresBus, cujo tarifário não está confirmado.',
     bilhetes:[
       {nome:'Bilhete de bordo (avulso)', preco:0.50, unidade:'viagem', quando:'chegada', modos:['autocarro']},
@@ -1140,6 +1187,8 @@ const TRANSPORTES_DESTINO = {
   'Doha': {operador:'Qatar Rail (Doha Metro)', url:'https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro', actualizado:'2026-09-04', fonte:'https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro',
     moeda:'QAR', nota:'O Visit Qatar (autoridade de turismo) confirma um tecto de 6 QAR por dia na classe Standard, sem limite de viagens; o valor de cada viagem avulsa não veio confirmado numa página do operador.',
     bilhetes:[]},
+  /* Tentada reconfirmação a 14/12/2026: miamidade.gov devolve 403
+     Forbidden. Fica «por rever». */
   'Miami': {operador:'Miami-Dade Transit', url:'https://www.miamidade.gov/global/transportation/transit-pass.page', actualizado:'2026-09-29', fonte:'https://www.miamidade.gov/global/transportation/transit-pass.page', moeda:'USD',
     nota:'O Metromover, no centro, é gratuito.',
     bilhetes:[
@@ -1147,14 +1196,18 @@ const TRANSPORTES_DESTINO = {
       {nome:'Metrobus, uma viagem', preco:2.25, unidade:'viagem', quando:'chegada', modos:['autocarro']},
       {nome:'Autocarro expresso entre condados', preco:2.65, unidade:'viagem', quando:'chegada', modos:['autocarro']}
     ]},
-  'Orlando': {operador:'LYNX', url:'https://www.golynx.com/fares-passes', actualizado:'2026-09-29', fonte:'https://www.golynx.com/fares-passes', moeda:'USD',
+  /* Reconfirmado a 14/12/2026: os três valores guardados confirmam-se
+     sem alteração. */
+  'Orlando': {operador:'LYNX', url:'https://www.golynx.com/fares-passes', actualizado:'2026-12-14', fonte:'https://www.golynx.com/fares-passes', moeda:'USD',
     nota:'O passe diário tem de ser pedido ao motorista ANTES de pôr o dinheiro na máquina.',
     bilhetes:[
       {nome:'Viagem simples', preco:2.00, unidade:'viagem', quando:'chegada', modos:['autocarro']},
       {nome:'Passe diário', preco:4.50, unidade:'dia', quando:'chegada', modos:['autocarro']},
       {nome:'Passe de 7 dias', preco:16.00, unidade:'7 dias', quando:'chegada', modos:['autocarro']}
     ]},
-  'Salvador': {operador:'CCR Metrô Bahia', url:'https://trilhos.motiva.com.br/redir/metrobahia/', actualizado:'2026-09-29', fonte:'https://trilhos.motiva.com.br/redir/metrobahia/', moeda:'BRL',
+  /* Reconfirmado a 14/12/2026: o valor guardado confirma-se sem
+     alteração. */
+  'Salvador': {operador:'CCR Metrô Bahia', url:'https://trilhos.motiva.com.br/redir/metrobahia/', actualizado:'2026-12-14', fonte:'https://trilhos.motiva.com.br/redir/metrobahia/', moeda:'BRL',
     nota:'O operador rebrandou de «CCR» para «Motiva»; a ligação antiga (ccrmetrobahia.com.br) passou a redireccionar para este endereço.',
     bilhetes:[
       {nome:'Metrô, uma viagem', preco:4.10, unidade:'viagem', quando:'chegada', modos:['metro']}
@@ -1419,7 +1472,8 @@ const TRANSPORTES_DESTINO = {
      só proposta. Fica «por rever» por não se saber ao certo o
      estado. Tentada reconfirmação a 30/11/2026: continua o mesmo
      bloqueio Cloudflare. Fica «por rever». Tentada reconfirmação a
-     07/12/2026: mesmo bloqueio. Fica «por rever». */
+     07/12/2026: mesmo bloqueio. Fica «por rever». Tentada reconfirmação
+     a 14/12/2026: mesmo bloqueio. Fica «por rever». */
   'Taline': {operador:'TLT (Tallinna Linnatransport) / Câmara de Taline', url:'https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn', actualizado:'2026-09-03', fonte:'https://visittallinn.ee/eng/visitor/plan/transport/public-transport',
     moeda:'EUR', nota:'Os transportes são gratuitos para residentes registados de Taline; um visitante paga sempre o bilhete normal.',
     bilhetes:[
@@ -1682,6 +1736,7 @@ const TRANSPORTES_DESTINO = {
      devolve 403 Forbidden, tanto a página como o XLSX. Fica «por
      rever». Tentativa nova a 30/11/2026: mesmo 403. Continua por
      rever. Tentativa nova a 07/12/2026: mesmo 403. Continua por
+     rever. Tentativa nova a 14/12/2026: mesmo 403. Continua por
      rever. */
   'San Salvador': {operador:'Autocarros/microbuses privados concessionados, regulados pelo Viceministerio de Transporte (VMT)', url:'https://tarifariociudadano.vmt.gob.sv/', actualizado:'2026-09-04', fonte:'https://tarifariociudadano.vmt.gob.sv/assets/docs/Tarifas%20Transporte%20Colectivo%20El%20Salvador.xlsx',
     moeda:'USD',
@@ -1754,7 +1809,8 @@ const TRANSPORTES_DESTINO = {
      Cloudflare ("Just a moment...", 403) como Taline e Riga. Continua
      sem fonte fiável. Tentada reconfirmação a 30/11/2026: mesmo
      resultado. Fica «por rever». Tentada reconfirmação a 07/12/2026:
-     mesmo resultado. Fica «por rever». */
+     mesmo resultado. Fica «por rever». Tentada reconfirmação a
+     14/12/2026: mesmo resultado. Fica «por rever». */
   'Manágua': {operador:'Transporte Urbano Colectivo (TUC), regulado pelo IRTRAMMA', url:'https://www.managua.gob.ni/', actualizado:'2026-09-03', fonte:'https://www.vivanicaragua.com.ni/2026/02/20/sociales/pasaje-transporte-publico-centroamerica/',
     moeda:'NIO',
     bilhetes:[
@@ -1783,6 +1839,7 @@ const TRANSPORTES_DESTINO = {
      2026; não serve para confirmar nada de actual. Continua por
      rever. Tentativa nova a 30/11/2026: nada de novo encontrado.
      Continua por rever. Tentativa nova a 07/12/2026: nada de novo.
+     Continua por rever. Tentativa nova a 14/12/2026: nada de novo.
      Continua por rever. */
   'Cidade do Panamá': {operador:'Metro de Panamá / MiBus', url:'https://elmetrodepanama.com/tarifa-del-metro/', actualizado:'2026-09-03', fonte:'https://elmetrodepanama.com/tarifa-del-metro/',
     moeda:'PAB', nota:'PAB (balboa) tem paridade fixa 1:1 com o dólar americano.',
@@ -1809,6 +1866,7 @@ const TRANSPORTES_DESTINO = {
      automático, mesmo com navegador renderizado. Continua por rever.
      Tentativa nova a 30/11/2026: mesmo resultado, continua vazia.
      Continua por rever. Tentativa nova a 07/12/2026: mesmo resultado.
+     Continua por rever. Tentativa nova a 14/12/2026: mesmo resultado.
      Continua por rever. */
   'La Paz': {operador:'Mi Teleférico / PumaKatari', url:'https://www.miteleferico.bo/pcymt/horarios-y-tarifas', actualizado:'2026-09-03', fonte:'https://www.miteleferico.bo/pcymt/horarios-y-tarifas',
     moeda:'BOB', nota:'O teleférico cobra um valor extra por transbordo entre linhas.',
@@ -1857,7 +1915,8 @@ const TRANSPORTES_DESTINO = {
      nada de novo. Continua por rever. Tentativa nova a 07/12/2026: o
      decreto que distingue convencional (G. 2.300) de diferencial
      (G. 3.400) continua a ser o melhor dado disponível, sem decreto mais
-     recente encontrado. Continua por rever. */
+     recente encontrado. Continua por rever. Tentativa nova a
+     14/12/2026: nada de novo. Continua por rever. */
   'Assunção': {operador:'Líneas permisionarias (Municipalidade de Assunción)', url:'https://www.asuncion.gov.py/transito/reajuste-del-costo-del-pasaje-para-lineas-permisionarias-de-asuncion', actualizado:'2026-09-03', fonte:'https://www.asuncion.gov.py/transito/reajuste-del-costo-del-pasaje-para-lineas-permisionarias-de-asuncion',
     moeda:'PYG',
     bilhetes:[
@@ -2092,7 +2151,8 @@ const TRANSPORTES_DESTINO = {
      404; a página inicial sotra.ci também não respondeu. Fica «por
      rever». Tentativa nova a 30/11/2026: agora dá 503 (serviço
      indisponível) em vez de 404. Continua por rever. Tentativa nova a
-     07/12/2026: falha de ligação. Continua por rever. */
+     07/12/2026: falha de ligação. Continua por rever. Tentativa nova a
+     14/12/2026: mesma falha. Continua por rever. */
   'Abidjan': {operador:'SOTRA (Société des Transports Abidjanais)', url:'http://www.sotra.ci/www/s/titres-et-tarifs/', actualizado:'2026-09-04', fonte:'http://www.sotra.ci/www/s/titres-et-tarifs/',
     moeda:'XOF',
     bilhetes:[
@@ -2416,7 +2476,8 @@ const TRANSPORTES_DESTINO = {
      ligação). Fica «por rever»; o Irão tem inflação significativa,
      convém confirmar com prioridade assim que o site voltar. Tentativa
      nova a 30/11/2026: mesma falha. Continua por rever. Tentativa nova
-     a 07/12/2026: mesma falha. Continua por rever. */
+     a 07/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     14/12/2026: mesma falha. Continua por rever. */
   'Teerão': {operador:'Tehran Metro', url:'https://metro.tehran.ir/en/Services/Tickets-Fares/Price-of-Tickets', actualizado:'2026-09-04', fonte:'https://metro.tehran.ir/en/Services/Tickets-Fares/Price-of-Tickets',
     moeda:'IRR', nota:'O preço é normalmente citado em tomans (1 toman = 10 rials); o bilhete em papel é mais caro do que com cartão bancário.',
     bilhetes:[
@@ -2435,7 +2496,8 @@ const TRANSPORTES_DESTINO = {
      (200/300 baisa) continuam consistentes com os guardados, mas sem
      fonte oficial directa. Fica «por rever»; a próxima ronda devia
      procurar a nova página de tarifário em mwasalat.om. Tentativa nova a
-     07/12/2026: falha de ligação. Continua por rever. */
+     07/12/2026: falha de ligação. Continua por rever. Tentativa nova a
+     14/12/2026: mesma falha. Continua por rever. */
   'Mascate': {operador:'Mwasalat', url:'https://mwasalat.om/en-us/Tariffs-and-Fares/Tariffs-and-Fares', actualizado:'2026-09-04', fonte:'https://mwasalat.om/en-us/Tariffs-and-Fares/Tariffs-and-Fares',
     moeda:'OMR', nota:'O preço depende do número de zonas percorridas.',
     bilhetes:[
@@ -2743,8 +2805,8 @@ const TRANSPORTES_DESTINO = {
      rail com bilhética unificada MyWay+; tarifas em vigor desde
      10/1/2026, confirmadas por duas fontes jornalísticas independentes.
      Verificado a 04/09/2026. Tentada reconfirmação a 16/11, 23/11,
-     30/11 e 07/12/2026: transport.act.gov.au continua a devolver 403
-     Forbidden a todos os pedidos automáticos. Fica «por rever». */
+     30/11, 07/12 e 14/12/2026: transport.act.gov.au continua a devolver
+     403 Forbidden a todos os pedidos automáticos. Fica «por rever». */
   'Camberra': {operador:'Transport Canberra (MyWay+)', url:'https://www.transport.act.gov.au/tickets-and-myway/fares', actualizado:'2026-09-04', fonte:'https://www.transport.act.gov.au/tickets-and-myway/fares',
     moeda:'AUD', nota:'A tarifa na hora de ponta é mais cara do que fora dela.',
     bilhetes:[
@@ -2769,7 +2831,8 @@ const TRANSPORTES_DESTINO = {
      a 04/09/2026. Tentada reconfirmação a 23/11/2026: bjsubway.com não
      respondeu (falha de ligação). Fica «por rever». Tentativa nova a
      30/11/2026: mesma falha. Continua por rever. Tentativa nova a
-     07/12/2026: mesma falha. Continua por rever. */
+     07/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     14/12/2026: mesma falha. Continua por rever. */
   'Pequim': {operador:'Beijing Subway', url:'https://www.bjsubway.com/en/', actualizado:'2026-09-04', fonte:'https://english.beijing.gov.cn/specials/beijinglifeonthesubway/noticeforpassengers/202504/t20250423_4072294.html',
     moeda:'CNY', nota:'O preço depende da distância percorrida.',
     bilhetes:[
@@ -2782,7 +2845,8 @@ const TRANSPORTES_DESTINO = {
      23/11/2026: shmetro.com não respondeu (falha de ligação,
      persistente em várias tentativas). Fica «por rever». Tentativa nova
      a 30/11/2026: mesma falha. Continua por rever. Tentativa nova a
-     07/12/2026: mesma falha. Continua por rever. */
+     07/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     14/12/2026: mesma falha. Continua por rever. */
   'Xangai': {operador:'Shanghai Metro (Shanghai Shentong Metro Group)', url:'https://www.shmetro.com/', actualizado:'2026-09-04', fonte:'http://service.shmetro.com/en/cczn/73.htm',
     moeda:'CNY', nota:'O preço depende da distância percorrida.',
     bilhetes:[
