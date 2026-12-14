@@ -950,3 +950,35 @@ Manágua, Camberra, Mascate, San Salvador, Pequim, Xangai, Abidjan,
 Teerão, La Paz, Cidade do Panamá e Assunção.
 
 **Cerca de 168 cidades ficam por rever** para as próximas semanas.
+
+### Décima segunda ronda semanal, a 14 de Dezembro de 2026: correcção em Zurique, grande lote de capitais europeias e cidades norte-americanas
+
+Tratadas as 15 cidades já por rever, mais um lote de 12 cidades do
+bloco a 76 dias (268 cidades no site, 181 por rever no início desta
+ronda).
+
+**12 cidades reconfirmadas, uma com correcção genuína:**
+- Ponta Delgada, Dublin, Veneza, Hamburgo, Los Angeles, São Francisco,
+  Orlando, Montreal e Salvador: todos os valores guardados confirmam-se
+  exactamente, sem alteração.
+- **Edimburgo**: os dois valores de autocarro confirmam-se na Lothian
+  Buses; os dois valores do eléctrico (2,40 £ e 7,90 £ ao aeroporto),
+  que a Lothian Buses não lista, confirmam-se directamente na página
+  oficial da Edinburgh Trams.
+- **Bruxelas**: o Brupass confirma-se directamente; o pagamento por
+  aproximação com cartão bancário (EMV) confirma-se como opção oficial
+  válida num PDF da STIB-MIVB, com o valor (2,40 €) confirmado por
+  imprensa local (subida de 2,30 para 2,40 € desde 1/02/2026).
+- **Zurique**: achada uma subida real. Três dos cinco valores guardados
+  estavam desactualizados: 1 a 2 zonas de 4,70 para 4,80 CHF; passe 24h
+  1 a 2 zonas de 9,40 para 9,60 CHF; passe 24h todas as zonas de 36,00
+  para 36,80 CHF. Os outros dois (rede local) mantêm-se.
+
+**17 cidades ficam por rever.** Cinco são novas esta semana, todas por
+falha de acesso: **Florença** e **Genebra** (403), **Varsóvia** (202
+com corpo vazio), **Atenas** (interstício anti-bot) e **Miami** (403).
+As restantes continuam com os mesmos bloqueios já documentados: Málaga,
+Taline, Manágua, Camberra, Faro, Mascate, San Salvador, Pequim, Xangai,
+Abidjan, Teerão, La Paz, Cidade do Panamá e Assunção.
+
+**Cerca de 169 cidades ficam por rever** para as próximas semanas.
