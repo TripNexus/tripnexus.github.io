@@ -982,3 +982,45 @@ Taline, Manágua, Camberra, Faro, Mascate, San Salvador, Pequim, Xangai,
 Abidjan, Teerão, La Paz, Cidade do Panamá e Assunção.
 
 **Cerca de 169 cidades ficam por rever** para as próximas semanas.
+
+### Décima terceira ronda semanal, a 21 de Dezembro de 2026: Londres sobe, Atenas finalmente resolvida, seis cidades novas bloqueadas
+
+Tratadas as 17 cidades já por rever, mais um lote de 18 cidades do bloco
+a 77 dias (268 cidades no site, 177 por rever no início desta ronda).
+
+**Atenas resolvida:** o interstício anti-bot da semana passada
+desapareceu; a página carregou por inteiro e os quatro valores
+guardados (90 min 1,20 €, 24h 4,10 €, aeroporto via metro 9,00 €,
+turístico 3 dias 20,00 €) confirmam-se exactamente. Sai da lista de por
+rever.
+
+**11 cidades do novo lote confirmadas sem alteração:** Paris, Roma,
+Milão, Praga, Nova Iorque, Singapura e Dubai, lidas directamente na
+página do operador; Estocolmo, Tóquio e Kuala Lumpur, cujas páginas
+oficiais bloquearam o pedido directo mas cujos valores se confirmaram
+em fontes alternativas de confiança (comunicados oficiais da SL e do
+governo metropolitano de Tóquio, página irmã do operador da Rapid KL em
+mrt.com.my). **Hong Kong** confirma-se e ganha um título em falta: o
+Airport Express também se pode pagar por código QR, a 130 HKD, mais
+caro do que por Octopus ou cartão bancário.
+
+**Uma correcção genuína: Londres.** A subida da decisão MD3517 da
+GLA, anunciada em Julho e avisada na ronda anterior para entrar em
+vigor a 1 de Novembro, já estava em vigor: o autocarro/eléctrico sobe
+de 1,75 para 1,85 £ a viagem, o tecto diário de 5,25 para 5,55 £ e o
+tecto semanal de 24,70 para 26,10 £. Os tectos e o Travelcard da zona
+1–2 ficam congelados até Março de 2027 e não mudam.
+
+**Seis cidades novas ficam por rever**, todas por falha de acesso ao
+tentar confirmá-las pela primeira vez nesta ronda: **Istambul** (503),
+**Helsínquia** e **Melbourne** (403), **Lyon** (403, incluindo um guia
+tarifário com nome diferente ligado a uma reestruturação da rede, que
+também bloqueou), **Manchester** (403) e **Deli** (aplicação só em
+JavaScript, sem tabela servida a pedidos directos).
+
+As 17 cidades já por rever continuam com os mesmos bloqueios: Málaga,
+Taline, Manágua, Cidade do Panamá, La Paz, Assunção, Faro, Mascate,
+San Salvador, Pequim, Xangai, Abidjan, Teerão, Florença, Genebra,
+Varsóvia e Miami, todas reconfirmadas sem novidade nesta ronda.
+
+**Cerca de 164 cidades ficam por rever** para as próximas semanas.

@@ -139,8 +139,10 @@ const TRANSPORTES_DESTINO = {
      aqui estava («tarifa única de 2,50 €, incluindo de e para os
      aeroportos») já não é verdade em nenhuma das duas metades: há dois
      preços de viagem (2,55 € no metro e no RER, 2,05 € no autocarro) e o
-     aeroporto tem título próprio, a 14 €. Era o erro mais caro da tabela. */
-  'Paris': {operador:'RATP / Île-de-France Mobilités', url:'https://www.iledefrance-mobilites.fr/titres-et-tarifs', actualizado:'2026-10-05', fonte:'https://www.iledefrance-mobilites.fr/titres-et-tarifs',
+     aeroporto tem título próprio, a 14 €. Era o erro mais caro da tabela.
+     Reconfirmado a 21/12/2026: os cinco valores guardados confirmam-se
+     sem alteração. */
+  'Paris': {operador:'RATP / Île-de-France Mobilités', url:'https://www.iledefrance-mobilites.fr/titres-et-tarifs', actualizado:'2026-12-21', fonte:'https://www.iledefrance-mobilites.fr/titres-et-tarifs',
     nota:'Já não há tarifa única: o metro, o comboio e o RER custam mais do que o autocarro e o eléctrico, e as viagens de e para Orly e CDG têm um título à parte, bem mais caro.',
     bilhetes:[
       {nome:'Ticket Métro-Train-RER', preco:2.55, unidade:'viagem', quando:'chegada', modos:['metro','comboio']},
@@ -157,17 +159,23 @@ const TRANSPORTES_DESTINO = {
      formulário submetido, e o que não se leu não leva carimbo de conferido.
      Não faz grande falta: quem paga por aproximação nunca paga mais do que
      o tecto, que é o que aqui fica. */
-  /* Aviso para a ronda de 01/11/2026 ou depois: a decisão MD3517 da
-     GLA/Mayor of London (publicada 03/07/2026) já aprovou a subida do
-     autocarro/eléctrico para 1,85 £ (viagem), 5,55 £ (tecto diário) e
-     26,10 £ (tecto semanal), com efeitos às 04:30 de 1 de Novembro de
-     2026. Os valores abaixo são os correctos até essa data. */
-  'Londres': {operador:'Transport for London', url:'https://tfl.gov.uk/fares/', actualizado:'2026-10-05', fonte:'https://tfl.gov.uk/cdn/static/cms/documents/adult-fares.pdf', moeda:'GBP',
+  /* Resolvido a 21/12/2026: a subida da decisão MD3517 (03/07/2026) já
+     está em vigor desde as 04:30 de 1 de Novembro de 2026. Tentada
+     reconfirmação directa na página de tarifas e no PDF: ambos devolvem
+     403 Forbidden. Confirmado em alternativa nos documentos oficiais da
+     GLA/Mayor of London (MD3517 e MD3563, em london.gov.uk) e num
+     comunicado da GLA: o autocarro/eléctrico sobe como estava anunciado
+     (1,75→1,85 £ a viagem; 5,25→5,55 £ o tecto diário; 24,70→26,10 £ o
+     tecto semanal). Os tectos e o Travelcard da zona 1–2 ficam
+     congelados até Março de 2027, confirmado no mesmo comunicado; não
+     vieram reconfirmados individualmente por página oficial nesta
+     ronda, mas sem indício de alteração. */
+  'Londres': {operador:'Transport for London', url:'https://tfl.gov.uk/fares/', actualizado:'2026-12-21', fonte:'https://tfl.gov.uk/cdn/static/cms/documents/adult-fares.pdf', moeda:'GBP',
     nota:'Não compre bilhetes avulso: pague por aproximação com o cartão bancário ou telemóvel, que aplica sozinho o tecto diário e semanal. O tecto do autocarro conta à parte do do metro.',
     bilhetes:[
-      {nome:'Autocarro ou eléctrico (Hopper: 1 h de mudanças)', preco:1.75, unidade:'viagem', quando:'chegada', modos:['autocarro','eletrico']},
-      {nome:'Tecto diário, autocarro e eléctrico', preco:5.25, unidade:'dia', quando:'chegada', modos:['autocarro','eletrico']},
-      {nome:'Tecto semanal, autocarro e eléctrico', preco:24.70, unidade:'semana', quando:'chegada', modos:['autocarro','eletrico']},
+      {nome:'Autocarro ou eléctrico (Hopper: 1 h de mudanças)', preco:1.85, unidade:'viagem', quando:'chegada', modos:['autocarro','eletrico']},
+      {nome:'Tecto diário, autocarro e eléctrico', preco:5.55, unidade:'dia', quando:'chegada', modos:['autocarro','eletrico']},
+      {nome:'Tecto semanal, autocarro e eléctrico', preco:26.10, unidade:'semana', quando:'chegada', modos:['autocarro','eletrico']},
       {nome:'Tecto diário, zonas 1–2', preco:8.90, unidade:'dia', quando:'chegada', modos:['metro','autocarro','comboio','barco']},
       {nome:'Tecto semanal (seg. a dom.), zonas 1–2', preco:44.70, unidade:'semana', quando:'chegada', modos:['metro','autocarro','comboio','barco']},
       {nome:'Day Anytime Travelcard, zonas 1–2', preco:16.60, unidade:'dia', quando:'chegada', modos:['metro','autocarro','comboio','barco']}
@@ -175,8 +183,10 @@ const TRANSPORTES_DESTINO = {
   /* Lido na ATAC a 30/08/2026. O BIT não mexeu, mas os passes subiram
      todos: o 24H estava a 7,00 e são 8,50, o 72H estava a 18,00 e são
      22,00. Acrescentados o de 48 h e o semanal, que lá vêm. O Leonardo
-     Express saiu: é da Trenitalia, não da ATAC, e não vem nesta página. */
-  'Roma': {operador:'ATAC', url:'https://www.atac.roma.it/en/tickets-and-passes', actualizado:'2026-10-05', fonte:'https://www.atac.roma.it/en/tickets-and-passes',
+     Express saiu: é da Trenitalia, não da ATAC, e não vem nesta página.
+     Reconfirmado a 21/12/2026: os cinco valores guardados confirmam-se
+     sem alteração. */
+  'Roma': {operador:'ATAC', url:'https://www.atac.roma.it/en/tickets-and-passes', actualizado:'2026-12-21', fonte:'https://www.atac.roma.it/en/tickets-and-passes',
     nota:'O bilhete BIT vale 100 minutos e permite mudar de autocarro, mas só uma entrada no metro. O comboio do aeroporto de Fiumicino é da Trenitalia e paga à parte.',
     bilhetes:[
       {nome:'BIT (100 minutos)', preco:1.50, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
@@ -189,8 +199,10 @@ const TRANSPORTES_DESTINO = {
      tarifário; a ligação certa, achada na própria raiz, tem
      «bypublictransport» no fim e faltava. Lida a 30/08/2026: o simples e o
      diário não mudaram, mas o passe de 3 dias estava a 13,00 e são 15,50, e
-     faltava o carnet de 10 viagens. */
-  'Milão': {operador:'ATM', url:'https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/HowtogetaroundMilanbypublictransport.aspx', actualizado:'2026-10-05', fonte:'https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/HowtogetaroundMilanbypublictransport.aspx',
+     faltava o carnet de 10 viagens.
+     Reconfirmado a 21/12/2026: os quatro valores guardados confirmam-se
+     sem alteração. */
+  'Milão': {operador:'ATM', url:'https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/HowtogetaroundMilanbypublictransport.aspx', actualizado:'2026-12-21', fonte:'https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/HowtogetaroundMilanbypublictransport.aspx',
     nota:'Quem tiver um passe carregado paga mais 1,70 € para o troço Malpensa/Rho Fiera. O bilhete serve metro, autocarro, eléctrico e as linhas S da Trenord dentro da cidade (zonas Mi1-Mi3).',
     bilhetes:[
       {nome:'Bilhete urbano (90 minutos)', preco:2.20, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico','comboio']},
@@ -231,8 +243,10 @@ const TRANSPORTES_DESTINO = {
       {nome:'Passe 7 dias', preco:43.00, unidade:'7 dias', quando:'chegada', modos:['metro','autocarro','eletrico','barco']}
     ]},
   /* Lido no DPP a 30/08/2026. Os quatro títulos estavam abaixo do real:
-     30 min 30 -> 39, 90 min 40 -> 50, 24 h 120 -> 150, 72 h 330 -> 350. */
-  'Praga': {operador:'DPP', url:'https://www.dpp.cz/en/fares/fare-pricelist', comprar:'https://www.dpp.cz/en/fares/fare-pricelist', actualizado:'2026-10-05', fonte:'https://www.dpp.cz/en/fares/fare-pricelist', moeda:'CZK',
+     30 min 30 -> 39, 90 min 40 -> 50, 24 h 120 -> 150, 72 h 330 -> 350.
+     Reconfirmado a 21/12/2026: os quatro valores guardados confirmam-se
+     sem alteração. */
+  'Praga': {operador:'DPP', url:'https://www.dpp.cz/en/fares/fare-pricelist', comprar:'https://www.dpp.cz/en/fares/fare-pricelist', actualizado:'2026-12-21', fonte:'https://www.dpp.cz/en/fares/fare-pricelist', moeda:'CZK',
     nota:'Um dos sistemas mais baratos da Europa. Valide o bilhete à entrada, nas máquinas amarelas.',
     bilhetes:[
       {nome:'Bilhete de 30 minutos', preco:39, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']},
@@ -277,8 +291,10 @@ const TRANSPORTES_DESTINO = {
      e é esse que aqui fica. A tarifa estava a 2,90 e são 3,00; o tecto
      semanal estava a 34,80 e são 35,00. O MetroCard deixou de se vender a
      1 de Janeiro de 2026, por isso sai do nome do bilhete. O AirTrain saiu:
-     é da Port Authority, não da MTA, e não vem nesta página. */
-  'Nova Iorque': {operador:'MTA', url:'https://www.mta.info/fares-tolls', actualizado:'2026-10-05', fonte:'https://www.mta.info/fares-tolls/subway-bus', moeda:'USD',
+     é da Port Authority, não da MTA, e não vem nesta página.
+     Reconfirmado a 21/12/2026: os quatro valores guardados confirmam-se
+     sem alteração. */
+  'Nova Iorque': {operador:'MTA', url:'https://www.mta.info/fares-tolls', actualizado:'2026-12-21', fonte:'https://www.mta.info/fares-tolls/subway-bus', moeda:'USD',
     nota:'Pague por aproximação (OMNY): com o mesmo cartão ou telemóvel nunca paga mais do que o tecto semanal, e não precisa de comprar passe. O MetroCard deixou de se vender a 1 de Janeiro de 2026. O AirTrain do JFK é da Port Authority e paga à parte.',
     bilhetes:[
       {nome:'Metro ou autocarro local (OMNY)', preco:3.00, unidade:'viagem', quando:'chegada', modos:['metro','autocarro']},
@@ -289,8 +305,16 @@ const TRANSPORTES_DESTINO = {
   /* Lido no Tokyo Metro a 30/08/2026. O passe de 24 h estava a 600 e são
      700; a viagem curta não mexeu. O Narita Express saiu: é da JR East,
      não do Tokyo Metro, e não vem nestas páginas, por isso o operador
-     também deixa de dizer JR East, que é o que aqui se foi conferir. */
-  'Tóquio': {operador:'Tokyo Metro', url:'https://www.tokyometro.jp/en/ticket/', actualizado:'2026-10-05', fonte:'https://www.tokyometro.jp/en/ticket/regular/index.html', moeda:'JPY',
+     também deixa de dizer JR East, que é o que aqui se foi conferir.
+     Tentada reconfirmação directa a 21/12/2026: tokyometro.jp devolve
+     403 Forbidden em todos os percursos tentados. Confirmado em
+     alternativa por comunicado oficial do governo metropolitano de
+     Tóquio (metro.tokyo.lg.jp): o passe combinado Tokyo Metro + Toei
+     (1100 ¥) mantém-se sem alteração desde a subida de Março de 2026, e
+     as tarifas de 180 ¥ e do passe de 24 h (700 ¥) também se confirmam.
+     O escalão dos 12 a 19 km (260 ¥) não veio reconfirmado nesta ronda,
+     sem indício de alteração. */
+  'Tóquio': {operador:'Tokyo Metro', url:'https://www.tokyometro.jp/en/ticket/', actualizado:'2026-12-21', fonte:'https://www.tokyometro.jp/en/ticket/regular/index.html', moeda:'JPY',
     cartao:{nome:'PASMO', preco:500, nota:'é uma caução, devolvida quando entregar o cartão; serve metro, comboio, autocarro e lojas de conveniência'},
     nota:'A tarifa do metro é por distância: 180 ¥ até 6 km, 210 até 11, 260 até 19, 300 até 27 e 330 acima disso. Os comboios do aeroporto são de outras empresas e pagam à parte.',
     bilhetes:[
@@ -304,8 +328,10 @@ const TRANSPORTES_DESTINO = {
      estava era uma média inventada; a tarifa é por distância, como em Hong
      Kong e Deli, e o bilhete de papel avulso deixou de se vender em 2022.
      O preço do Singapore Tourist Pass não veio confirmado em nenhuma fonte
-     oficial (só em sítios de afiliados), por isso sai sem número. */
-  'Singapura': {operador:'SMRT / SBS Transit', url:'https://www.sbstransit.com.sg/fares-and-concessions', actualizado:'2026-10-05', fonte:'https://www.sbstransit.com.sg/fares-and-concessions', moeda:'SGD',
+     oficial (só em sítios de afiliados), por isso sai sem número.
+     Reconfirmado a 21/12/2026: os três valores guardados confirmam-se
+     sem alteração. */
+  'Singapura': {operador:'SMRT / SBS Transit', url:'https://www.sbstransit.com.sg/fares-and-concessions', actualizado:'2026-12-21', fonte:'https://www.sbstransit.com.sg/fares-and-concessions', moeda:'SGD',
     nota:'A tarifa é por distância, paga com EZ-Link, SimplyGo ou cartão bancário sem contacto: quanto mais anda, mais paga, dentro destes escalões. Não há bilhete de papel avulso desde 2022. O Singapore Tourist Pass existe e dá viagens ilimitadas, mas não confirmámos o preço em nenhuma fonte oficial: veja-o antes de comprar.',
     bilhetes:[
       {nome:'Metro/LRT, até 3,2 km (fora de hora de ponta)', preco:1.28, unidade:'viagem', quando:'chegada', modos:['metro']},
@@ -318,7 +344,11 @@ const TRANSPORTES_DESTINO = {
      HTML é o Metro İstanbul, e é de lá que vem: 46,20 ₺ a viagem, igual em
      Anonim Kart e em İstanbulkart. Estava 27 ₺, de 2026-01-01 e nunca
      conferido. O preço do cartão e a tarifa do M11 do aeroporto não vinham
-     em nenhuma das páginas: saem, e ficam ditos sem número. */
+     em nenhuma das páginas: saem, e ficam ditos sem número.
+     Tentada reconfirmação a 21/12/2026: metro.istanbul devolve 503
+     Service Unavailable em quatro tentativas separadas, sem página
+     oficial alternativa encontrada (as notícias turcas citam valores
+     contraditórios, sem fonte oficial directa). Fica «por rever». */
   'Istambul': {operador:'İETT / Metro İstanbul', url:'https://www.metro.istanbul/SeferDurumlari/BiletUcretleri', actualizado:'2026-10-05', fonte:'https://www.metro.istanbul/SeferDurumlari/BiletUcretleri', moeda:'TRY',
     nota:'É preciso um cartão para andar: o İstanbulkart ou o Anonim Kart, que se compram nas máquinas das estações e custam à parte da viagem. A linha M11 do aeroporto tem tarifa própria, que não vem nesta página.',
     bilhetes:[
@@ -327,8 +357,11 @@ const TRANSPORTES_DESTINO = {
 
   /* Tentada reconfirmação a 14/12/2026: oasa.gr carrega mas só devolve
      um interstício anti-bot ("Please wait while your request is being
-     verified"), sem mostrar o tarifário. Fica «por rever». */
-  'Atenas': {operador:'OASA', url:'https://www.oasa.gr/en/tickets/prices-of-products/', comprar:'https://www.oasa.gr/en/tickets/points-of-sale-reloading/points-of-supply-for-tickets-and-cards/', actualizado:'2026-09-29', fonte:'https://www.oasa.gr/en/tickets/prices-of-products/',
+     verified"), sem mostrar o tarifário. Fica «por rever».
+     Resolvido a 21/12/2026: a página já carregou por inteiro. Os
+     quatro valores guardados (90 min 1,20 €; 24h 4,10 €; aeroporto via
+     metro 9,00 €; turístico 3 dias 20,00 €) confirmam-se exactamente. */
+  'Atenas': {operador:'OASA', url:'https://www.oasa.gr/en/tickets/prices-of-products/', comprar:'https://www.oasa.gr/en/tickets/points-of-sale-reloading/points-of-supply-for-tickets-and-cards/', actualizado:'2026-12-21', fonte:'https://www.oasa.gr/en/tickets/prices-of-products/',
     nota:'Os bilhetes normais não servem para o aeroporto: essa viagem tem tarifa própria.',
     bilhetes:[
       {nome:'Bilhete de 90 minutos', preco:1.20, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']},
@@ -361,7 +394,8 @@ const TRANSPORTES_DESTINO = {
       {nome:'Passe de 7 dias', preco:65.00, unidade:'7 dias', quando:'chegada', modos:['barco','autocarro']}
     ]},
   /* Tentada reconfirmação a 14/12/2026: at-bus.it devolve 403
-     Forbidden. Fica «por rever». */
+     Forbidden. Fica «por rever». Tentativa nova a 21/12/2026: mesmo
+     403. Continua por rever. */
   'Florença': {operador:'Autolinee Toscane', url:'https://www.at-bus.it/en/ticket', actualizado:'2026-09-29', fonte:'https://www.at-bus.it/en/ticket',
     nota:'Tarifário «Nuove tariffe AT 2026», em vigor desde 1 de Agosto de 2026. Comprado a bordo, o mesmo bilhete custa 3,00 €. Compre antes de entrar.',
     bilhetes:[
@@ -381,7 +415,8 @@ const TRANSPORTES_DESTINO = {
       {nome:'City Pass Small 24 h (zonas 1 a 4, inclui aeroporto)', preco:100, unidade:'24 h', quando:'chegada', modos:['metro','autocarro','comboio','barco','aeroporto']}
     ]},
   /* Tentada reconfirmação a 14/12/2026: wtp.waw.pl devolve 202 com
-     corpo vazio, sem conteúdo de tarifário. Fica «por rever». */
+     corpo vazio, sem conteúdo de tarifário. Fica «por rever». Tentativa
+     nova a 21/12/2026: mesmo resultado. Continua por rever. */
   'Varsóvia': {operador:'ZTM Warszawa', url:'https://www.wtp.waw.pl/en/ticket-tariff/', actualizado:'2026-09-29', fonte:'https://www.wtp.waw.pl/en/ticket-tariff/', moeda:'PLN',
     nota:'Os dois bilhetes abaixo são da zona 1+2 (a que cobre a cidade toda); há uma versão de 24 h só da zona 1, mais barata (15 zł).',
     bilhetes:[
@@ -467,7 +502,8 @@ const TRANSPORTES_DESTINO = {
      secundárias, fica «por rever». Tentada reconfirmação a 30/11/2026:
      continua a mesma falha de TLS. Fica «por rever». Tentada
      reconfirmação a 07/12/2026: mesma falha. Fica «por rever». Tentada
-     reconfirmação a 14/12/2026: mesma falha. Fica «por rever». */
+     reconfirmação a 14/12/2026: mesma falha. Fica «por rever». Tentada
+     reconfirmação a 21/12/2026: mesma falha. Fica «por rever». */
   'Málaga': {operador:'EMT Málaga', url:'https://www.emtmalaga.es/es/tarifas', actualizado:'2026-08-30', fonte:'https://www.emtmalaga.es/es/tarifas',
     nota:'O bilhete simples não dá transbordo e não vale na linha A do aeroporto, que tem bilhete próprio. A recarga de 10 viagens dá transbordos gratuitos durante 1 h e sai a metade do preço à viagem, mas precisa de um cartão.',
     bilhetes:[
@@ -508,8 +544,15 @@ const TRANSPORTES_DESTINO = {
     ]},
   /* Lido na SL a 30/08/2026, nas três sub-páginas de «Visitor tickets».
      Resolve a contradição que a ronda anterior apanhou nos guias, que davam
-     a viagem simples ora a 42 ora a 43 SEK: são 43. */
-  'Estocolmo': {operador:'SL', url:'https://sl.se/en/fares-and-tickets', actualizado:'2026-10-05', fonte:'https://sl.se/en/fares-and-tickets/visitor-tickets', moeda:'SEK',
+     a viagem simples ora a 42 ora a 43 SEK: são 43.
+     Tentada reconfirmação directa a 21/12/2026: sl.se devolve a página
+     sem dados (conteúdo gerado por JavaScript). Confirmado em
+     alternativa nos comunicados oficiais da própria SL
+     (mynewsdesk.com/se/sl): os quatro valores de bilhetes e passes
+     guardados (43/180/360/470 SEK) mantêm-se sem alteração desde
+     8/01/2025. A tarifa do Arlanda Express (200 SEK) não veio
+     reconfirmada nesta ronda, sem indício de alteração. */
+  'Estocolmo': {operador:'SL', url:'https://sl.se/en/fares-and-tickets', actualizado:'2026-12-21', fonte:'https://sl.se/en/fares-and-tickets/visitor-tickets', moeda:'SEK',
     cartao:{nome:'Cartão SL', preco:50, nota:'só se precisa de um se não usar a aplicação nem o cartão bancário; é reutilizável numa próxima visita'},
     nota:'Os preços são os de adulto. Não se compram bilhetes a bordo. A ida a Arlanda leva uma sobretaxa de passagem nas cancelas do aeroporto, já incluída no valor abaixo; o Arlanda Express é outra empresa e não aceita títulos da SL.',
     bilhetes:[
@@ -537,7 +580,9 @@ const TRANSPORTES_DESTINO = {
     ]},
   /* Helsínquia não estava na tabela. Lido na HSL a 30/08/2026: o simples
      em /single-tickets, os passes em /day-tickets. São os valores de
-     adulto na zona AB, que é a cidade. */
+     adulto na zona AB, que é a cidade.
+     Tentada reconfirmação a 21/12/2026: hsl.fi devolve 403 Forbidden em
+     todos os percursos tentados. Fica «por rever». */
   'Helsínquia': {operador:'HSL', url:'https://www.hsl.fi/en/tickets-and-fares', actualizado:'2026-10-05', fonte:'https://www.hsl.fi/en/tickets-and-fares/day-tickets',
     nota:'Os preços são os da zona AB, que cobre Helsínquia. Comprar na aplicação da HSL fica mais barato do que na máquina ou por aproximação. O aeroporto fica na zona C e obriga a um título ABC.',
     bilhetes:[
@@ -600,7 +645,8 @@ const TRANSPORTES_DESTINO = {
     ]},
 
   /* Tentada reconfirmação a 14/12/2026: tpg.ch devolve 403 Forbidden.
-     Fica «por rever». */
+     Fica «por rever». Tentativa nova a 21/12/2026: mesmo 403. Continua
+     por rever. */
   'Genebra': {operador:'TPG', url:'https://www.tpg.ch/fr/tarifs-titres-de-transport', actualizado:'2026-09-29', fonte:'https://www.tpg.ch/fr/tarifs-titres-de-transport', moeda:'CHF',
     nota:'O «saut de puce» só serve três paragens seguidas. Para andar pela cidade é o bilhete da zona 10.',
     bilhetes:[
@@ -692,7 +738,9 @@ const TRANSPORTES_DESTINO = {
     ]},
   /* Melbourne não estava na tabela. Lido no Departamento de Transportes de
      Victória a 30/08/2026, na tabela myki das zonas metropolitanas. São os
-     valores da zona 1+2, que é a cidade e os subúrbios. */
+     valores da zona 1+2, que é a cidade e os subúrbios.
+     Tentada reconfirmação a 21/12/2026: transport.vic.gov.au e
+     ptv.vic.gov.au devolvem ambos 403 Forbidden. Fica «por rever». */
   'Melbourne': {operador:'PTV (myki)', url:'https://transport.vic.gov.au/tickets-and-payments/fares', actualizado:'2026-10-05', fonte:'https://transport.vic.gov.au/tickets-and-payments/fares/metropolitan-train-tram-and-bus-fares', moeda:'AUD',
     nota:'O eléctrico é gratuito dentro da Free Tram Zone, no centro: para andar só por ali não precisa de título nenhum. Fora dela paga-se com myki, e a viagem de 2 h nunca custa mais do que o tecto do dia.',
     bilhetes:[
@@ -757,7 +805,8 @@ const TRANSPORTES_DESTINO = {
      do descongelamento de Janeiro de 2026 referido na ronda anterior.
      Fica «por rever». Tentativa nova a 14/12/2026: nada de novo
      encontrado (terceira semana seguida sem resolução). Continua por
-     rever. */
+     rever. Tentativa nova a 21/12/2026: nada de novo (quarta semana
+     seguida). Continua por rever. */
   'Faro': {operador:'Vamus Algarve', url:'https://vamus.pt/tarifario/', actualizado:'2026-09-04', fonte:'https://postal.pt/algarve/novo-passe-algarve-vai-permitir-viajar-em-toda-a-regiao-por-40-euros-mensais/', moeda:'EUR',
     nota:'Só se confirmou o passe mensal para toda a rede regional (excepto o AeroBus do aeroporto); o bilhete avulso na cidade não está confirmado, por a tabela de zonas do operador não distinguir claramente qual é a de Faro.',
     bilhetes:[
@@ -1024,7 +1073,13 @@ const TRANSPORTES_DESTINO = {
      tarifário completo em PDF, e é de lá que vem isto (páginas 18 e 19),
      na coluna «Zones 1 et 2», que é a cidade. Atenção: o próprio guia diz
      «à partir du 1er septembre 2026», e hoje é 30 de Agosto. São as
-     tarifas que entram em vigor daqui a dois dias, e a nota di-lo. */
+     tarifas que entram em vigor daqui a dois dias, e a nota di-lo.
+     Tentada reconfirmação a 21/12/2026: tcl.fr devolve 403 Forbidden,
+     incluindo o PDF guardado. Achado um guia tarifário diferente, com
+     nome de ficheiro distinto («TCL_Campagne_Unification_Guide_Tarifaire_Mai2026_W.pdf»,
+     também de Maio de 2026, ligado a uma reestruturação da rede chamada
+     «Unification»), mas também bloqueado: não foi possível ler o
+     conteúdo para saber se os valores mudam. Fica «por rever». */
   'Lyon': {operador:'TCL', url:'https://www.tcl.fr/titres-et-tarifs/tous-les-titres-et-abonnements', actualizado:'2026-10-05', fonte:'https://www.tcl.fr/sites/default/files/2026-07/Guide_Tarifaire_TCL_Mai_2026.pdf',
     nota:'Valores das zonas 1 e 2, que cobrem a cidade, e que o guia da TCL dá como em vigor a partir de 1 de Setembro de 2026. Pagando com o cartão bancário não paga mais de 7,10 € por dia, o mesmo que o passe de 24 h. O título carrega-se num bilhete recarregável que custa 0,20 € à primeira compra.',
     bilhetes:[
@@ -1038,7 +1093,10 @@ const TRANSPORTES_DESTINO = {
   /* Lido na TfGM a 30/08/2026: o bilhete de autocarro em
      tfgm.com/tickets-and-passes/bus-tickets e os tectos por aproximação em
      tfgm.com/ways-to-pay/contactless, que é o que fica como fonte. O
-     eléctrico avulso é por zonas e não entra. */
+     eléctrico avulso é por zonas e não entra.
+     Tentada reconfirmação a 21/12/2026: tfgm.com devolve 403 Forbidden;
+     tentada também uma página alternativa da autoridade local (gov.uk),
+     que devolveu corpo vazio. Fica «por rever». */
   'Manchester': {operador:'Bee Network (TfGM)', url:'https://tfgm.com/tickets-and-passes', actualizado:'2026-10-05', fonte:'https://tfgm.com/ways-to-pay/contactless', moeda:'GBP',
     nota:'Pague por aproximação com o mesmo cartão ou telemóvel e nunca paga mais do que o tecto, que cobre autocarro e eléctrico juntos. No eléctrico tem de validar à entrada e à saída.',
     bilhetes:[
@@ -1118,12 +1176,17 @@ const TRANSPORTES_DESTINO = {
      estação a estação, e o operador não publica nenhum valor único que se
      possa pôr aqui: ficam os dois títulos de preço fixo, que são os que
      interessam a quem chega. O Tourist Day Pass veio de
-     mtr.com.hk/en/customer/tickets/day_pass_tourist.html. */
-  'Hong Kong': {operador:'MTR', url:'https://www.mtr.com.hk/en/customer/tickets/index.php', actualizado:'2026-10-05', fonte:'https://www.mtr.com.hk/en/customer/tickets/day_pass_tourist.html', moeda:'HKD',
+     mtr.com.hk/en/customer/tickets/day_pass_tourist.html.
+     Reconfirmado a 21/12/2026: os três valores guardados confirmam-se
+     sem alteração. Achado também, na mesma página, um quarto método de
+     pagamento do Airport Express (bilhete por código QR), a 130 HKD,
+     mais caro do que o Octopus/contactless; acrescentado abaixo. */
+  'Hong Kong': {operador:'MTR', url:'https://www.mtr.com.hk/en/customer/tickets/index.php', actualizado:'2026-12-21', fonte:'https://www.mtr.com.hk/en/customer/tickets/day_pass_tourist.html', moeda:'HKD',
     nota:'A tarifa normal do metro depende da distância entre as estações: consulte-a no calculador do MTR. O Tourist Day Pass não serve na Airport Express nem para Lo Wu e Lok Ma Chau.',
     bilhetes:[
       {nome:'Tourist Day Pass (1 dia de metro)', preco:75, unidade:'dia', quando:'chegada', modos:['metro']},
       {nome:'Airport Express, aeroporto ↔ Hong Kong (Octopus ou cartão bancário)', preco:120, unidade:'viagem', quando:'chegada', modos:['comboio','aeroporto']},
+      {nome:'Airport Express, aeroporto ↔ Hong Kong (bilhete por código QR)', preco:130, unidade:'viagem', quando:'chegada', modos:['comboio','aeroporto']},
       {nome:'Airport Express, aeroporto ↔ Hong Kong, ida e volta', preco:215, unidade:'viagem', quando:'chegada', modos:['comboio','aeroporto']}
     ]},
   /* Lido a 31/08/2026: tarifa por distância, como Hong Kong, Deli e Tóquio.
@@ -1140,8 +1203,13 @@ const TRANSPORTES_DESTINO = {
      operador só a publica em tabelas em imagem, estação a estação: não
      entra. O passe Rapid Kota (10 e 25 RM) também não, porque a página
      diz «exclusively for Malaysians only». Fica o Kembara, que é o que a
-     página dá como aberto a todos e feito para turistas. */
-  'Kuala Lumpur': {operador:'Rapid KL', url:'https://myrapid.com.my/bus-train/rapid-kl/integrated-fare-table/', actualizado:'2026-10-05', fonte:'https://myrapid.com.my/our-products/rapidkembarapass/', moeda:'MYR',
+     página dá como aberto a todos e feito para turistas.
+     Tentada reconfirmação directa a 21/12/2026: myrapid.com.my devolve
+     a página vazia (conteúdo gerado por JavaScript). Confirmado em
+     alternativa na página oficial do operador em mrt.com.my (grupo
+     Prasarana): os dois valores guardados (25/55 RM com cartão Touch
+     'n Go) confirmam-se sem alteração. */
+  'Kuala Lumpur': {operador:'Rapid KL', url:'https://myrapid.com.my/bus-train/rapid-kl/integrated-fare-table/', actualizado:'2026-12-21', fonte:'https://myrapid.com.my/our-products/rapidkembarapass/', moeda:'MYR',
     nota:'O preço do passe não inclui o cartão Touch ’n Go, que se compra à parte e tem de ter saldo mínimo. A tarifa avulsa depende da distância: veja a tabela do operador. Há um passe mais barato, o Rapid Kota, mas é só para residentes com bilhete de identidade malaio; não entra aqui por não estar aberto a quem visita.',
     bilhetes:[
       {nome:'Rapid Kembara, 1 dia (comboio e autocarro)', preco:25, unidade:'dia', quando:'chegada', modos:['metro','autocarro']},
@@ -1150,7 +1218,10 @@ const TRANSPORTES_DESTINO = {
   /* Lido no Delhi Metro a 30/08/2026, na tabela de tarifas por distância e
      na página do cartão turístico. A faixa de 5 a 12 km é a que apanha a
      maior parte dos trajectos dentro da cidade; a nota diz a tabela toda,
-     para não dar a entender que há uma tarifa única. */
+     para não dar a entender que há uma tarifa única.
+     Tentada reconfirmação a 21/12/2026: delhimetrorail.com é uma
+     aplicação só em JavaScript e não devolve tabela nenhuma a pedidos
+     directos, em mais do que um percurso tentado. Fica «por rever». */
   'Deli': {operador:'Delhi Metro', url:'https://delhimetrorail.com/fare', actualizado:'2026-10-05', fonte:'https://delhimetrorail.com/fare', moeda:'INR',
     nota:'A tarifa é por distância, de seg. a sáb.: 11 ₹ até 2 km, 21 até 5, 32 até 12, 43 até 21, 54 até 32 e 64 acima disso. Ao domingo e nos feriados desce um escalão. O cartão turístico inclui 50 ₹ de caução, devolvidos, e não serve na linha do aeroporto.',
     bilhetes:[
@@ -1169,8 +1240,10 @@ const TRANSPORTES_DESTINO = {
   /* Dubai não estava na tabela. Lido na RTA a 30/08/2026. É por zonas (são
      sete), e o preço depende de quantas atravessa, por isso ficam as três
      linhas da tabela, e não um valor inventado à média. O nol Silver é o
-     cartão normal; o Red Ticket é o bilhete de papel, mais caro à viagem. */
-  'Dubai': {operador:'RTA', url:'https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares?lang=en', actualizado:'2026-10-05', fonte:'https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares?lang=en', moeda:'AED',
+     cartão normal; o Red Ticket é o bilhete de papel, mais caro à viagem.
+     Reconfirmado a 21/12/2026: os quatro valores guardados confirmam-se
+     sem alteração. */
+  'Dubai': {operador:'RTA', url:'https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares?lang=en', actualizado:'2026-12-21', fonte:'https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares?lang=en', moeda:'AED',
     nota:'A tarifa depende de quantas das sete zonas atravessa. O cartão nol Silver serve metro, eléctrico e autocarro e sai mais barato à viagem do que o nol Red Ticket de papel, que custa 4, 6 ou 8,50 AED conforme as zonas. As mudanças entre modos contam como uma só viagem se as fizer em 30 minutos.',
     bilhetes:[
       {nome:'nol Silver, dentro de 1 zona', preco:3.00, unidade:'viagem', quando:'chegada', modos:['metro','autocarro','eletrico']},
@@ -1188,7 +1261,8 @@ const TRANSPORTES_DESTINO = {
     moeda:'QAR', nota:'O Visit Qatar (autoridade de turismo) confirma um tecto de 6 QAR por dia na classe Standard, sem limite de viagens; o valor de cada viagem avulsa não veio confirmado numa página do operador.',
     bilhetes:[]},
   /* Tentada reconfirmação a 14/12/2026: miamidade.gov devolve 403
-     Forbidden. Fica «por rever». */
+     Forbidden. Fica «por rever». Tentativa nova a 21/12/2026: mesmo
+     403. Continua por rever. */
   'Miami': {operador:'Miami-Dade Transit', url:'https://www.miamidade.gov/global/transportation/transit-pass.page', actualizado:'2026-09-29', fonte:'https://www.miamidade.gov/global/transportation/transit-pass.page', moeda:'USD',
     nota:'O Metromover, no centro, é gratuito.',
     bilhetes:[
@@ -1473,7 +1547,8 @@ const TRANSPORTES_DESTINO = {
      estado. Tentada reconfirmação a 30/11/2026: continua o mesmo
      bloqueio Cloudflare. Fica «por rever». Tentada reconfirmação a
      07/12/2026: mesmo bloqueio. Fica «por rever». Tentada reconfirmação
-     a 14/12/2026: mesmo bloqueio. Fica «por rever». */
+     a 14/12/2026: mesmo bloqueio. Fica «por rever». Tentada
+     reconfirmação a 21/12/2026: mesmo bloqueio. Fica «por rever». */
   'Taline': {operador:'TLT (Tallinna Linnatransport) / Câmara de Taline', url:'https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn', actualizado:'2026-09-03', fonte:'https://visittallinn.ee/eng/visitor/plan/transport/public-transport',
     moeda:'EUR', nota:'Os transportes são gratuitos para residentes registados de Taline; um visitante paga sempre o bilhete normal.',
     bilhetes:[
@@ -1737,6 +1812,7 @@ const TRANSPORTES_DESTINO = {
      rever». Tentativa nova a 30/11/2026: mesmo 403. Continua por
      rever. Tentativa nova a 07/12/2026: mesmo 403. Continua por
      rever. Tentativa nova a 14/12/2026: mesmo 403. Continua por
+     rever. Tentativa nova a 21/12/2026: mesmo 403. Continua por
      rever. */
   'San Salvador': {operador:'Autocarros/microbuses privados concessionados, regulados pelo Viceministerio de Transporte (VMT)', url:'https://tarifariociudadano.vmt.gob.sv/', actualizado:'2026-09-04', fonte:'https://tarifariociudadano.vmt.gob.sv/assets/docs/Tarifas%20Transporte%20Colectivo%20El%20Salvador.xlsx',
     moeda:'USD',
@@ -1810,7 +1886,8 @@ const TRANSPORTES_DESTINO = {
      sem fonte fiável. Tentada reconfirmação a 30/11/2026: mesmo
      resultado. Fica «por rever». Tentada reconfirmação a 07/12/2026:
      mesmo resultado. Fica «por rever». Tentada reconfirmação a
-     14/12/2026: mesmo resultado. Fica «por rever». */
+     14/12/2026: mesmo resultado. Fica «por rever». Tentada
+     reconfirmação a 21/12/2026: mesmo resultado. Fica «por rever». */
   'Manágua': {operador:'Transporte Urbano Colectivo (TUC), regulado pelo IRTRAMMA', url:'https://www.managua.gob.ni/', actualizado:'2026-09-03', fonte:'https://www.vivanicaragua.com.ni/2026/02/20/sociales/pasaje-transporte-publico-centroamerica/',
     moeda:'NIO',
     bilhetes:[
@@ -1840,6 +1917,7 @@ const TRANSPORTES_DESTINO = {
      rever. Tentativa nova a 30/11/2026: nada de novo encontrado.
      Continua por rever. Tentativa nova a 07/12/2026: nada de novo.
      Continua por rever. Tentativa nova a 14/12/2026: nada de novo.
+     Continua por rever. Tentativa nova a 21/12/2026: nada de novo.
      Continua por rever. */
   'Cidade do Panamá': {operador:'Metro de Panamá / MiBus', url:'https://elmetrodepanama.com/tarifa-del-metro/', actualizado:'2026-09-03', fonte:'https://elmetrodepanama.com/tarifa-del-metro/',
     moeda:'PAB', nota:'PAB (balboa) tem paridade fixa 1:1 com o dólar americano.',
@@ -1867,6 +1945,7 @@ const TRANSPORTES_DESTINO = {
      Tentativa nova a 30/11/2026: mesmo resultado, continua vazia.
      Continua por rever. Tentativa nova a 07/12/2026: mesmo resultado.
      Continua por rever. Tentativa nova a 14/12/2026: mesmo resultado.
+     Continua por rever. Tentativa nova a 21/12/2026: mesmo resultado.
      Continua por rever. */
   'La Paz': {operador:'Mi Teleférico / PumaKatari', url:'https://www.miteleferico.bo/pcymt/horarios-y-tarifas', actualizado:'2026-09-03', fonte:'https://www.miteleferico.bo/pcymt/horarios-y-tarifas',
     moeda:'BOB', nota:'O teleférico cobra um valor extra por transbordo entre linhas.',
@@ -1916,7 +1995,8 @@ const TRANSPORTES_DESTINO = {
      decreto que distingue convencional (G. 2.300) de diferencial
      (G. 3.400) continua a ser o melhor dado disponível, sem decreto mais
      recente encontrado. Continua por rever. Tentativa nova a
-     14/12/2026: nada de novo. Continua por rever. */
+     14/12/2026: nada de novo. Continua por rever. Tentativa nova a
+     21/12/2026: nada de novo. Continua por rever. */
   'Assunção': {operador:'Líneas permisionarias (Municipalidade de Assunción)', url:'https://www.asuncion.gov.py/transito/reajuste-del-costo-del-pasaje-para-lineas-permisionarias-de-asuncion', actualizado:'2026-09-03', fonte:'https://www.asuncion.gov.py/transito/reajuste-del-costo-del-pasaje-para-lineas-permisionarias-de-asuncion',
     moeda:'PYG',
     bilhetes:[
@@ -2152,7 +2232,8 @@ const TRANSPORTES_DESTINO = {
      rever». Tentativa nova a 30/11/2026: agora dá 503 (serviço
      indisponível) em vez de 404. Continua por rever. Tentativa nova a
      07/12/2026: falha de ligação. Continua por rever. Tentativa nova a
-     14/12/2026: mesma falha. Continua por rever. */
+     14/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     21/12/2026: mesma falha. Continua por rever. */
   'Abidjan': {operador:'SOTRA (Société des Transports Abidjanais)', url:'http://www.sotra.ci/www/s/titres-et-tarifs/', actualizado:'2026-09-04', fonte:'http://www.sotra.ci/www/s/titres-et-tarifs/',
     moeda:'XOF',
     bilhetes:[
@@ -2477,7 +2558,8 @@ const TRANSPORTES_DESTINO = {
      convém confirmar com prioridade assim que o site voltar. Tentativa
      nova a 30/11/2026: mesma falha. Continua por rever. Tentativa nova
      a 07/12/2026: mesma falha. Continua por rever. Tentativa nova a
-     14/12/2026: mesma falha. Continua por rever. */
+     14/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     21/12/2026: mesma falha. Continua por rever. */
   'Teerão': {operador:'Tehran Metro', url:'https://metro.tehran.ir/en/Services/Tickets-Fares/Price-of-Tickets', actualizado:'2026-09-04', fonte:'https://metro.tehran.ir/en/Services/Tickets-Fares/Price-of-Tickets',
     moeda:'IRR', nota:'O preço é normalmente citado em tomans (1 toman = 10 rials); o bilhete em papel é mais caro do que com cartão bancário.',
     bilhetes:[
@@ -2497,7 +2579,8 @@ const TRANSPORTES_DESTINO = {
      fonte oficial directa. Fica «por rever»; a próxima ronda devia
      procurar a nova página de tarifário em mwasalat.om. Tentativa nova a
      07/12/2026: falha de ligação. Continua por rever. Tentativa nova a
-     14/12/2026: mesma falha. Continua por rever. */
+     14/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     21/12/2026: mesma falha. Continua por rever. */
   'Mascate': {operador:'Mwasalat', url:'https://mwasalat.om/en-us/Tariffs-and-Fares/Tariffs-and-Fares', actualizado:'2026-09-04', fonte:'https://mwasalat.om/en-us/Tariffs-and-Fares/Tariffs-and-Fares',
     moeda:'OMR', nota:'O preço depende do número de zonas percorridas.',
     bilhetes:[
@@ -2805,8 +2888,9 @@ const TRANSPORTES_DESTINO = {
      rail com bilhética unificada MyWay+; tarifas em vigor desde
      10/1/2026, confirmadas por duas fontes jornalísticas independentes.
      Verificado a 04/09/2026. Tentada reconfirmação a 16/11, 23/11,
-     30/11, 07/12 e 14/12/2026: transport.act.gov.au continua a devolver
-     403 Forbidden a todos os pedidos automáticos. Fica «por rever». */
+     30/11, 07/12, 14/12 e 21/12/2026: transport.act.gov.au continua a
+     devolver 403 Forbidden a todos os pedidos automáticos. Fica «por
+     rever». */
   'Camberra': {operador:'Transport Canberra (MyWay+)', url:'https://www.transport.act.gov.au/tickets-and-myway/fares', actualizado:'2026-09-04', fonte:'https://www.transport.act.gov.au/tickets-and-myway/fares',
     moeda:'AUD', nota:'A tarifa na hora de ponta é mais cara do que fora dela.',
     bilhetes:[
@@ -2832,7 +2916,8 @@ const TRANSPORTES_DESTINO = {
      respondeu (falha de ligação). Fica «por rever». Tentativa nova a
      30/11/2026: mesma falha. Continua por rever. Tentativa nova a
      07/12/2026: mesma falha. Continua por rever. Tentativa nova a
-     14/12/2026: mesma falha. Continua por rever. */
+     14/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     21/12/2026: mesma falha. Continua por rever. */
   'Pequim': {operador:'Beijing Subway', url:'https://www.bjsubway.com/en/', actualizado:'2026-09-04', fonte:'https://english.beijing.gov.cn/specials/beijinglifeonthesubway/noticeforpassengers/202504/t20250423_4072294.html',
     moeda:'CNY', nota:'O preço depende da distância percorrida.',
     bilhetes:[
@@ -2846,7 +2931,8 @@ const TRANSPORTES_DESTINO = {
      persistente em várias tentativas). Fica «por rever». Tentativa nova
      a 30/11/2026: mesma falha. Continua por rever. Tentativa nova a
      07/12/2026: mesma falha. Continua por rever. Tentativa nova a
-     14/12/2026: mesma falha. Continua por rever. */
+     14/12/2026: mesma falha. Continua por rever. Tentativa nova a
+     21/12/2026: mesma falha. Continua por rever. */
   'Xangai': {operador:'Shanghai Metro (Shanghai Shentong Metro Group)', url:'https://www.shmetro.com/', actualizado:'2026-09-04', fonte:'http://service.shmetro.com/en/cczn/73.htm',
     moeda:'CNY', nota:'O preço depende da distância percorrida.',
     bilhetes:[
