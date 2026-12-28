@@ -1024,3 +1024,58 @@ San Salvador, Pequim, Xangai, Abidjan, Teerão, Florença, Genebra,
 Varsóvia e Miami, todas reconfirmadas sem novidade nesta ronda.
 
 **Cerca de 164 cidades ficam por rever** para as próximas semanas.
+
+### Décima quarta ronda semanal, a 28 de Dezembro de 2026: Guarda e Marselha sobem, três cidades portuguesas/espanholas novas bloqueadas
+
+Tratadas as 25 cidades já por rever, mais um lote de 18 cidades do
+bloco a 77 dias (268 cidades no site, 165 por rever no início desta
+ronda).
+
+**10 cidades confirmadas sem alteração**: Funchal (tiim.pt falhou;
+confirmado em alternativa pelo portal SIGA da Madeira e por portaria
+no Jornal Oficial), Coimbra, Aveiro, Braga, Viana do Castelo, Castelo
+Branco, Évora, Tenerife, Munique e Cracóvia, todas lidas directamente
+na página ou PDF oficial.
+
+**Duas correcções genuínas:**
+- **Guarda**: o pré-comprado de 10 bilhetes subiu de 10,00 para
+  10,30 €; o bilhete simples mantém-se.
+- **Marselha**: em vigor desde 1/11/2026, a Carte 1 voyage desceu de
+  1,70 para 1,60 € e a Carte 10 voyages subiu de 15,00 para 16,00 €.
+
+**Duas cidades confirmadas para hoje, com subida já conhecida e
+datada para breve** (os valores novos não foram aplicados por ainda
+não estarem em vigor):
+- **Santarém**: a página oficial já publica a tabela de 2027, em
+  vigor a partir de 1 de Janeiro (daqui a 4 dias): tarifa de motorista
+  1,70→1,75 €, pré-comprado 1,20→1,25 € por viagem; o passe mensal
+  mantém-se em 10,25 €.
+- **Viena**: o site oficial (já acessível, ao contrário de rondas
+  anteriores) avisa de um ajuste tarifário a partir de 1/01/2027, mas
+  ainda sem os novos valores publicados; os três valores guardados,
+  válidos até ao fim de 2026, confirmam-se sem alteração.
+
+**Frankfurt** confirmada parcialmente: rmv.de devolveu 503/falha de
+TLS, mas a hessenschau.de (rádio pública de Hessen, noticiando o
+anúncio oficial da RMV) confirma dois dos quatro valores guardados
+(Einzelfahrt e Tageskarte); os outros dois não vieram reconfirmados
+nesta ronda, sem indício de alteração.
+
+**Três cidades novas ficam por rever**, todas por falha de acesso:
+**Covilhã** (a página oficial continua só em JavaScript, e o PDF que
+servia de fonte alternativa passou a dar 404), **Leiria** (página
+oficial só mostra o aviso de cookies; a nova marca Mobilis tem o
+tarifário só numa imagem, bloqueada a 401) e **Ibiza** (desafio
+anti-bot Incapsula).
+
+As 25 cidades já por rever continuam com os mesmos bloqueios,
+reconfirmados sem novidade nesta ronda: Málaga, Taline, Manágua,
+Cidade do Panamá, La Paz, Assunção, Faro, Mascate, San Salvador,
+Pequim, Xangai, Abidjan, Teerão, Camberra, Florença, Amesterdão,
+Genebra, Varsóvia, Miami, Istambul, Helsínquia, Melbourne, Lyon,
+Manchester e Deli (com uma excepção: a página inicial da TfGM, para
+Manchester, já responde 200, mas as subpáginas reais de tarifário
+continuam bloqueadas por CloudFront, confirmado também em navegador
+completo).
+
+**Cerca de 150 cidades ficam por rever** para as próximas semanas.
